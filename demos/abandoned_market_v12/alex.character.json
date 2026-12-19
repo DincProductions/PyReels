@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.2",
+  "character_id": "chr_11d961c460",
+  "name": "Alex",
+  "style": "semi_realistic",
+  "gltf_src": null,
+  "anatomy": {
+    "build": "athletic",
+    "height": 1.03,
+    "weight": 0.96,
+    "muscle_density": 0.62,
+    "shoulder_width": 1.05,
+    "arm_length": 1.02,
+    "leg_length": 1.03
+  },
+  "face": {
+    "head_shape": "angular",
+    "jaw_structure": "strong",
+    "eye_size": 0.98,
+    "eye_spacing": 1.0,
+    "brow_shape": "flat",
+    "nose_size": 1.0,
+    "mouth_width": 0.98
+  },
+  "appearance": {
+    "haircut": "crop",
+    "hair_color": [
+      0.18,
+      0.12,
+      0.08
+    ],
+    "skin_color": [
+      0.86,
+      0.68,
+      0.54
+    ],
+    "eye_color": [
+      72,
+      102,
+      84
+    ],
+    "freckles": false
+  },
+  "clothing": {
+    "shirt": [
+      0.18,
+      0.26,
+      0.22
+    ],
+    "trim": [
+      0.11,
+      0.14,
+      0.13
+    ],
+    "edge": [
+      0.78,
+      0.58,
+      0.24
+    ],
+    "jeans": [
+      0.16,
+      0.15,
+      0.13
+    ],
+    "shoes": [
+      0.22,
+      0.16,
+      0.11
+    ],
+    "outer_layer": "jacket",
+    "bottoms": "cargo",
+    "footwear": "boots"
+  },
+  "accessories": {
+    "glasses": false,
+    "pack": true,
+    "headphones": false,
+    "hat": "none",
+    "watch": false
+  }
+}

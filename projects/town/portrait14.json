@@ -1,0 +1,514 @@
+{
+  "schema_version": "1.1",
+  "shots": [
+    {
+      "actors": [
+        {
+          "id": "lead",
+          "character": {
+            "preset": "woman",
+            "build": "slim",
+            "age": 29
+          },
+          "action": "idle",
+          "blinks": [
+            0.83
+          ],
+          "speak": true,
+          "mood": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              0.6,
+              "focus"
+            ],
+            [
+              1.44,
+              "happy"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                -0.75,
+                0.25
+              ]
+            ],
+            [
+              0.45,
+              [
+                0.55,
+                -0.31
+              ]
+            ],
+            [
+              1.2,
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "yaw": [
+            [
+              0,
+              -19
+            ],
+            [
+              2,
+              18
+            ]
+          ]
+        }
+      ],
+      "title": "EYE TRACKING",
+      "index": "01",
+      "duration": 2,
+      "camera": {
+        "follow": "lead",
+        "socket": "head",
+        "eye": [
+          0,
+          0,
+          2.18
+        ],
+        "target": [
+          0,
+          -0.072,
+          0
+        ],
+        "fov": 48
+      },
+      "set": "violet"
+    },
+    {
+      "actors": [
+        {
+          "id": "lead",
+          "character": {
+            "preset": "man",
+            "build": "athletic",
+            "age": 37
+          },
+          "action": "idle",
+          "blinks": [
+            0.83
+          ],
+          "speak": true,
+          "mood": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              0.6,
+              "focus"
+            ],
+            [
+              1.44,
+              "happy"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                -0.75,
+                0.25
+              ]
+            ],
+            [
+              0.45,
+              [
+                0.55,
+                -0.31
+              ]
+            ],
+            [
+              1.2,
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "yaw": [
+            [
+              0,
+              -19
+            ],
+            [
+              2,
+              18
+            ]
+          ]
+        }
+      ],
+      "title": "FACIAL MOTION",
+      "index": "02",
+      "duration": 2,
+      "camera": {
+        "follow": "lead",
+        "socket": "head",
+        "eye": [
+          0,
+          0,
+          2.18
+        ],
+        "target": [
+          0,
+          -0.072,
+          0
+        ],
+        "fov": 48
+      },
+      "set": "studio"
+    },
+    {
+      "actors": [
+        {
+          "id": "lead",
+          "character": {
+            "preset": "elder_woman",
+            "build": "average",
+            "age": 76
+          },
+          "action": "idle",
+          "blinks": [
+            0.83
+          ],
+          "speak": false,
+          "mood": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              0.6,
+              "focus"
+            ],
+            [
+              1.44,
+              "happy"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                -0.75,
+                0.25
+              ]
+            ],
+            [
+              0.45,
+              [
+                0.55,
+                -0.31
+              ]
+            ],
+            [
+              1.2,
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "yaw": [
+            [
+              0,
+              -19
+            ],
+            [
+              2,
+              18
+            ]
+          ]
+        }
+      ],
+      "title": "EXPRESSION LINES",
+      "index": "03",
+      "duration": 2,
+      "camera": {
+        "follow": "lead",
+        "socket": "head",
+        "eye": [
+          0,
+          0,
+          2.18
+        ],
+        "target": [
+          0,
+          -0.072,
+          0
+        ],
+        "fov": 48
+      },
+      "set": "violet"
+    },
+    {
+      "actors": [
+        {
+          "id": "lead",
+          "character": {
+            "preset": "elder_man",
+            "build": "heavy",
+            "age": 74
+          },
+          "action": "idle",
+          "blinks": [
+            0.83
+          ],
+          "speak": false,
+          "mood": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              0.6,
+              "focus"
+            ],
+            [
+              1.44,
+              "happy"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                -0.75,
+                0.25
+              ]
+            ],
+            [
+              0.45,
+              [
+                0.55,
+                -0.31
+              ]
+            ],
+            [
+              1.2,
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "yaw": [
+            [
+              0,
+              -19
+            ],
+            [
+              2,
+              18
+            ]
+          ]
+        }
+      ],
+      "title": "BEARD + AGE",
+      "index": "04",
+      "duration": 2,
+      "camera": {
+        "follow": "lead",
+        "socket": "head",
+        "eye": [
+          0,
+          0,
+          2.18
+        ],
+        "target": [
+          0,
+          -0.072,
+          0
+        ],
+        "fov": 48
+      },
+      "set": "studio"
+    },
+    {
+      "actors": [
+        {
+          "id": "lead",
+          "character": {
+            "preset": "teen",
+            "build": "slim",
+            "age": 17
+          },
+          "action": "idle",
+          "blinks": [
+            0.83
+          ],
+          "speak": false,
+          "mood": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              0.6,
+              "focus"
+            ],
+            [
+              1.44,
+              "happy"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                -0.75,
+                0.25
+              ]
+            ],
+            [
+              0.45,
+              [
+                0.55,
+                -0.31
+              ]
+            ],
+            [
+              1.2,
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "yaw": [
+            [
+              0,
+              -113
+            ],
+            [
+              0.59,
+              -89
+            ],
+            [
+              1.34,
+              21
+            ],
+            [
+              2,
+              -13
+            ]
+          ],
+          "wind": 1.7
+        }
+      ],
+      "title": "HAIR DYNAMICS",
+      "index": "05",
+      "duration": 2,
+      "camera": {
+        "follow": "lead",
+        "socket": "head",
+        "eye": [
+          0,
+          0,
+          2.94
+        ],
+        "target": [
+          0,
+          -0.44,
+          0
+        ],
+        "fov": 48
+      },
+      "set": "violet"
+    },
+    {
+      "actors": [
+        {
+          "id": "lead",
+          "character": {
+            "preset": "man",
+            "build": "heavy",
+            "age": 50
+          },
+          "action": "idle",
+          "blinks": [
+            0.83
+          ],
+          "speak": false,
+          "mood": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              0.6,
+              "focus"
+            ],
+            [
+              1.44,
+              "happy"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                -0.75,
+                0.25
+              ]
+            ],
+            [
+              0.45,
+              [
+                0.55,
+                -0.31
+              ]
+            ],
+            [
+              1.2,
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "yaw": [
+            [
+              0,
+              -19
+            ],
+            [
+              2,
+              18
+            ]
+          ]
+        }
+      ],
+      "title": "RELAXED FIT",
+      "index": "06",
+      "duration": 2,
+      "camera": {
+        "follow": "lead",
+        "socket": "head",
+        "eye": [
+          0,
+          0,
+          2.94
+        ],
+        "target": [
+          0,
+          -0.44,
+          0
+        ],
+        "fov": 48
+      },
+      "set": "studio"
+    }
+  ],
+  "voice": "elevenlabs_vo.mp3",
+  "audio": "mix.wav"
+}

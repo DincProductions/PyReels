@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.venv/
+.pytest_cache/
+*.zip
+
+.env
+.env.*
+.pypirc
+*.pem
+*.key
+.pyreels_cache*/
+.frames/

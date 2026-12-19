@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyreels"
+version = "1.4.0"
+description = "PyReels 1.4.0 — AI-operable 3D & 2D character animation and video production engine"
+readme = "PYPI.md"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+pyreels = "pyreels.cli:main"
+pyengine = "pyengine:cli_main"
+
+[project.optional-dependencies]
+physics = ["pybullet"]
+caption = ["faster-whisper"]
+capture = ["mediapipe"]
+jit = ["numba"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pyreels*", "pyengine*", "projects*"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+pyreels = ["glsl/*.glsl"]
+"projects.town" = ["glsl/*.glsl", "*.json", "fonts/*", "*.glb", "*.bvh", "*.mp3", "*.wav"]

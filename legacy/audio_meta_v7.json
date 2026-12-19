@@ -1,0 +1,857 @@
+{
+  "duration": 54.0,
+  "lines": [
+    {
+      "start": 0.15,
+      "end": 1.75,
+      "text": "Ugh... my head...",
+      "words": [
+        {
+          "word": "Ugh...",
+          "start": 0.15,
+          "end": 0.683
+        },
+        {
+          "word": "my",
+          "start": 0.683,
+          "end": 1.039
+        },
+        {
+          "word": "head...",
+          "start": 1.039,
+          "end": 1.75
+        }
+      ]
+    },
+    {
+      "start": 2.5,
+      "end": 3.25,
+      "text": "Where am I?",
+      "words": [
+        {
+          "word": "Where",
+          "start": 2.5,
+          "end": 2.917
+        },
+        {
+          "word": "am",
+          "start": 2.917,
+          "end": 3.083
+        },
+        {
+          "word": "I?",
+          "start": 3.083,
+          "end": 3.25
+        }
+      ]
+    },
+    {
+      "start": 3.95,
+      "end": 5.1,
+      "text": "They sent me to Big Eye.",
+      "words": [
+        {
+          "word": "They",
+          "start": 3.95,
+          "end": 4.206
+        },
+        {
+          "word": "sent",
+          "start": 4.206,
+          "end": 4.461
+        },
+        {
+          "word": "me",
+          "start": 4.461,
+          "end": 4.589
+        },
+        {
+          "word": "to",
+          "start": 4.589,
+          "end": 4.717
+        },
+        {
+          "word": "Big",
+          "start": 4.717,
+          "end": 4.908
+        },
+        {
+          "word": "Eye.",
+          "start": 4.908,
+          "end": 5.1
+        }
+      ]
+    },
+    {
+      "start": 5.5,
+      "end": 7.25,
+      "text": "The most feared prison in the world.",
+      "words": [
+        {
+          "word": "The",
+          "start": 5.5,
+          "end": 5.681
+        },
+        {
+          "word": "most",
+          "start": 5.681,
+          "end": 5.922
+        },
+        {
+          "word": "feared",
+          "start": 5.922,
+          "end": 6.284
+        },
+        {
+          "word": "prison",
+          "start": 6.284,
+          "end": 6.647
+        },
+        {
+          "word": "in",
+          "start": 6.647,
+          "end": 6.767
+        },
+        {
+          "word": "the",
+          "start": 6.767,
+          "end": 6.948
+        },
+        {
+          "word": "world.",
+          "start": 6.948,
+          "end": 7.25
+        }
+      ]
+    },
+    {
+      "start": 7.85,
+      "end": 9.25,
+      "text": "It's built like a panopticon.",
+      "words": [
+        {
+          "word": "It's",
+          "start": 7.85,
+          "end": 8.074
+        },
+        {
+          "word": "built",
+          "start": 8.074,
+          "end": 8.354
+        },
+        {
+          "word": "like",
+          "start": 8.354,
+          "end": 8.578
+        },
+        {
+          "word": "a",
+          "start": 8.578,
+          "end": 8.69
+        },
+        {
+          "word": "panopticon.",
+          "start": 8.69,
+          "end": 9.25
+        }
+      ]
+    },
+    {
+      "start": 9.85,
+      "end": 13.2,
+      "text": "Four circular floors, all facing one watchtower in the center.",
+      "words": [
+        {
+          "word": "Four",
+          "start": 9.85,
+          "end": 10.113
+        },
+        {
+          "word": "circular",
+          "start": 10.113,
+          "end": 10.638
+        },
+        {
+          "word": "floors,",
+          "start": 10.638,
+          "end": 11.032
+        },
+        {
+          "word": "all",
+          "start": 11.032,
+          "end": 11.229
+        },
+        {
+          "word": "facing",
+          "start": 11.229,
+          "end": 11.624
+        },
+        {
+          "word": "one",
+          "start": 11.624,
+          "end": 11.821
+        },
+        {
+          "word": "watchtower",
+          "start": 11.821,
+          "end": 12.477
+        },
+        {
+          "word": "in",
+          "start": 12.477,
+          "end": 12.609
+        },
+        {
+          "word": "the",
+          "start": 12.609,
+          "end": 12.806
+        },
+        {
+          "word": "center.",
+          "start": 12.806,
+          "end": 13.2
+        }
+      ]
+    },
+    {
+      "start": 13.8,
+      "end": 16.35,
+      "text": "Even out in the yard, between hundreds of inmates,",
+      "words": [
+        {
+          "word": "Even",
+          "start": 13.8,
+          "end": 14.055
+        },
+        {
+          "word": "out",
+          "start": 14.055,
+          "end": 14.246
+        },
+        {
+          "word": "in",
+          "start": 14.246,
+          "end": 14.374
+        },
+        {
+          "word": "the",
+          "start": 14.374,
+          "end": 14.565
+        },
+        {
+          "word": "yard,",
+          "start": 14.565,
+          "end": 14.82
+        },
+        {
+          "word": "between",
+          "start": 14.82,
+          "end": 15.266
+        },
+        {
+          "word": "hundreds",
+          "start": 15.266,
+          "end": 15.776
+        },
+        {
+          "word": "of",
+          "start": 15.776,
+          "end": 15.904
+        },
+        {
+          "word": "inmates,",
+          "start": 15.904,
+          "end": 16.35
+        }
+      ]
+    },
+    {
+      "start": 16.55,
+      "end": 19.15,
+      "text": "drones and cameras track every single step.",
+      "words": [
+        {
+          "word": "drones",
+          "start": 16.55,
+          "end": 16.983
+        },
+        {
+          "word": "and",
+          "start": 16.983,
+          "end": 17.2
+        },
+        {
+          "word": "cameras",
+          "start": 17.2,
+          "end": 17.706
+        },
+        {
+          "word": "track",
+          "start": 17.706,
+          "end": 18.067
+        },
+        {
+          "word": "every",
+          "start": 18.067,
+          "end": 18.428
+        },
+        {
+          "word": "single",
+          "start": 18.428,
+          "end": 18.861
+        },
+        {
+          "word": "step.",
+          "start": 18.861,
+          "end": 19.15
+        }
+      ]
+    },
+    {
+      "start": 19.9,
+      "end": 22.1,
+      "text": "Every day is the same cold routine.",
+      "words": [
+        {
+          "word": "Every",
+          "start": 19.9,
+          "end": 20.293
+        },
+        {
+          "word": "day",
+          "start": 20.293,
+          "end": 20.529
+        },
+        {
+          "word": "is",
+          "start": 20.529,
+          "end": 20.686
+        },
+        {
+          "word": "the",
+          "start": 20.686,
+          "end": 20.921
+        },
+        {
+          "word": "same",
+          "start": 20.921,
+          "end": 21.236
+        },
+        {
+          "word": "cold",
+          "start": 21.236,
+          "end": 21.55
+        },
+        {
+          "word": "routine.",
+          "start": 21.55,
+          "end": 22.1
+        }
+      ]
+    },
+    {
+      "start": 22.55,
+      "end": 24.1,
+      "text": "Silent meals in the mess hall...",
+      "words": [
+        {
+          "word": "Silent",
+          "start": 22.55,
+          "end": 22.938
+        },
+        {
+          "word": "meals",
+          "start": 22.938,
+          "end": 23.26
+        },
+        {
+          "word": "in",
+          "start": 23.26,
+          "end": 23.39
+        },
+        {
+          "word": "the",
+          "start": 23.39,
+          "end": 23.583
+        },
+        {
+          "word": "mess",
+          "start": 23.583,
+          "end": 23.842
+        },
+        {
+          "word": "hall...",
+          "start": 23.842,
+          "end": 24.1
+        }
+      ]
+    },
+    {
+      "start": 24.5,
+      "end": 27.45,
+      "text": "Then hours in the woodshop, driving nails into heavy timber.",
+      "words": [
+        {
+          "word": "Then",
+          "start": 24.5,
+          "end": 24.741
+        },
+        {
+          "word": "hours",
+          "start": 24.741,
+          "end": 25.042
+        },
+        {
+          "word": "in",
+          "start": 25.042,
+          "end": 25.162
+        },
+        {
+          "word": "the",
+          "start": 25.162,
+          "end": 25.343
+        },
+        {
+          "word": "woodshop,",
+          "start": 25.343,
+          "end": 25.824
+        },
+        {
+          "word": "driving",
+          "start": 25.824,
+          "end": 26.246
+        },
+        {
+          "word": "nails",
+          "start": 26.246,
+          "end": 26.547
+        },
+        {
+          "word": "into",
+          "start": 26.547,
+          "end": 26.788
+        },
+        {
+          "word": "heavy",
+          "start": 26.788,
+          "end": 27.089
+        },
+        {
+          "word": "timber.",
+          "start": 27.089,
+          "end": 27.45
+        }
+      ]
+    },
+    {
+      "start": 28.05,
+      "end": 29.5,
+      "text": "One hammer was all I needed.",
+      "words": [
+        {
+          "word": "One",
+          "start": 28.05,
+          "end": 28.239
+        },
+        {
+          "word": "hammer",
+          "start": 28.239,
+          "end": 28.617
+        },
+        {
+          "word": "was",
+          "start": 28.617,
+          "end": 28.807
+        },
+        {
+          "word": "all",
+          "start": 28.807,
+          "end": 28.996
+        },
+        {
+          "word": "I",
+          "start": 28.996,
+          "end": 29.122
+        },
+        {
+          "word": "needed.",
+          "start": 29.122,
+          "end": 29.5
+        }
+      ]
+    },
+    {
+      "start": 30.1,
+      "end": 33.6,
+      "text": "Every single night, I chipped away at the stone wall behind my cell.",
+      "words": [
+        {
+          "word": "Every",
+          "start": 30.1,
+          "end": 30.418
+        },
+        {
+          "word": "single",
+          "start": 30.418,
+          "end": 30.8
+        },
+        {
+          "word": "night,",
+          "start": 30.8,
+          "end": 31.118
+        },
+        {
+          "word": "I",
+          "start": 31.118,
+          "end": 31.245
+        },
+        {
+          "word": "chipped",
+          "start": 31.245,
+          "end": 31.691
+        },
+        {
+          "word": "away",
+          "start": 31.691,
+          "end": 31.945
+        },
+        {
+          "word": "at",
+          "start": 31.945,
+          "end": 32.073
+        },
+        {
+          "word": "the",
+          "start": 32.073,
+          "end": 32.264
+        },
+        {
+          "word": "stone",
+          "start": 32.264,
+          "end": 32.582
+        },
+        {
+          "word": "wall",
+          "start": 32.582,
+          "end": 32.836
+        },
+        {
+          "word": "behind",
+          "start": 32.836,
+          "end": 33.218
+        },
+        {
+          "word": "my",
+          "start": 33.218,
+          "end": 33.345
+        },
+        {
+          "word": "cell.",
+          "start": 33.345,
+          "end": 33.6
+        }
+      ]
+    },
+    {
+      "start": 34.15,
+      "end": 36.3,
+      "text": "Whenever a robot guard patrolled past the door...",
+      "words": [
+        {
+          "word": "Whenever",
+          "start": 34.15,
+          "end": 34.58
+        },
+        {
+          "word": "a",
+          "start": 34.58,
+          "end": 34.688
+        },
+        {
+          "word": "robot",
+          "start": 34.688,
+          "end": 34.956
+        },
+        {
+          "word": "guard",
+          "start": 34.956,
+          "end": 35.225
+        },
+        {
+          "word": "patrolled",
+          "start": 35.225,
+          "end": 35.709
+        },
+        {
+          "word": "past",
+          "start": 35.709,
+          "end": 35.924
+        },
+        {
+          "word": "the",
+          "start": 35.924,
+          "end": 36.085
+        },
+        {
+          "word": "door...",
+          "start": 36.085,
+          "end": 36.3
+        }
+      ]
+    },
+    {
+      "start": 36.6,
+      "end": 38.0,
+      "text": "I froze completely still.",
+      "words": [
+        {
+          "word": "I",
+          "start": 36.6,
+          "end": 36.727
+        },
+        {
+          "word": "froze",
+          "start": 36.727,
+          "end": 37.045
+        },
+        {
+          "word": "completely",
+          "start": 37.045,
+          "end": 37.682
+        },
+        {
+          "word": "still.",
+          "start": 37.682,
+          "end": 38.0
+        }
+      ]
+    },
+    {
+      "start": 38.5,
+      "end": 40.0,
+      "text": "The second his footsteps faded...",
+      "words": [
+        {
+          "word": "The",
+          "start": 38.5,
+          "end": 38.673
+        },
+        {
+          "word": "second",
+          "start": 38.673,
+          "end": 39.019
+        },
+        {
+          "word": "his",
+          "start": 39.019,
+          "end": 39.192
+        },
+        {
+          "word": "footsteps",
+          "start": 39.192,
+          "end": 39.712
+        },
+        {
+          "word": "faded...",
+          "start": 39.712,
+          "end": 40.0
+        }
+      ]
+    },
+    {
+      "start": 40.2,
+      "end": 40.95,
+      "text": "I kept digging.",
+      "words": [
+        {
+          "word": "I",
+          "start": 40.2,
+          "end": 40.315
+        },
+        {
+          "word": "kept",
+          "start": 40.315,
+          "end": 40.546
+        },
+        {
+          "word": "digging.",
+          "start": 40.546,
+          "end": 40.95
+        }
+      ]
+    },
+    {
+      "start": 41.55,
+      "end": 42.3,
+      "text": "Weeks later...",
+      "words": [
+        {
+          "word": "Weeks",
+          "start": 41.55,
+          "end": 41.925
+        },
+        {
+          "word": "later...",
+          "start": 41.925,
+          "end": 42.3
+        }
+      ]
+    },
+    {
+      "start": 42.5,
+      "end": 44.4,
+      "text": "the last stone finally gave way!",
+      "words": [
+        {
+          "word": "the",
+          "start": 42.5,
+          "end": 42.719
+        },
+        {
+          "word": "last",
+          "start": 42.719,
+          "end": 43.012
+        },
+        {
+          "word": "stone",
+          "start": 43.012,
+          "end": 43.377
+        },
+        {
+          "word": "finally",
+          "start": 43.377,
+          "end": 43.888
+        },
+        {
+          "word": "gave",
+          "start": 43.888,
+          "end": 44.181
+        },
+        {
+          "word": "way!",
+          "start": 44.181,
+          "end": 44.4
+        }
+      ]
+    },
+    {
+      "start": 44.8,
+      "end": 48.65,
+      "text": "I made it past the wall... straight into the hidden pipe labyrinth beneath Big Eye.",
+      "words": [
+        {
+          "word": "I",
+          "start": 44.8,
+          "end": 44.917
+        },
+        {
+          "word": "made",
+          "start": 44.917,
+          "end": 45.15
+        },
+        {
+          "word": "it",
+          "start": 45.15,
+          "end": 45.267
+        },
+        {
+          "word": "past",
+          "start": 45.267,
+          "end": 45.5
+        },
+        {
+          "word": "the",
+          "start": 45.5,
+          "end": 45.675
+        },
+        {
+          "word": "wall...",
+          "start": 45.675,
+          "end": 45.908
+        },
+        {
+          "word": "straight",
+          "start": 45.908,
+          "end": 46.375
+        },
+        {
+          "word": "into",
+          "start": 46.375,
+          "end": 46.608
+        },
+        {
+          "word": "the",
+          "start": 46.608,
+          "end": 46.783
+        },
+        {
+          "word": "hidden",
+          "start": 46.783,
+          "end": 47.133
+        },
+        {
+          "word": "pipe",
+          "start": 47.133,
+          "end": 47.367
+        },
+        {
+          "word": "labyrinth",
+          "start": 47.367,
+          "end": 47.892
+        },
+        {
+          "word": "beneath",
+          "start": 47.892,
+          "end": 48.3
+        },
+        {
+          "word": "Big",
+          "start": 48.3,
+          "end": 48.475
+        },
+        {
+          "word": "Eye.",
+          "start": 48.475,
+          "end": 48.65
+        }
+      ]
+    },
+    {
+      "start": 49.0,
+      "end": 50.8,
+      "text": "And this is only the beginning.",
+      "words": [
+        {
+          "word": "And",
+          "start": 49.0,
+          "end": 49.216
+        },
+        {
+          "word": "this",
+          "start": 49.216,
+          "end": 49.504
+        },
+        {
+          "word": "is",
+          "start": 49.504,
+          "end": 49.648
+        },
+        {
+          "word": "only",
+          "start": 49.648,
+          "end": 49.936
+        },
+        {
+          "word": "the",
+          "start": 49.936,
+          "end": 50.152
+        },
+        {
+          "word": "beginning.",
+          "start": 50.152,
+          "end": 50.8
+        }
+      ]
+    }
+  ]
+}

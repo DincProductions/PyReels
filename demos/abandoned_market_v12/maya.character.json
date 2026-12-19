@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.2",
+  "character_id": "chr_df293fbbb4",
+  "name": "Maya",
+  "style": "stylized_cartoon",
+  "gltf_src": null,
+  "anatomy": {
+    "build": "average",
+    "height": 0.96,
+    "weight": 0.95,
+    "muscle_density": 0.3,
+    "shoulder_width": 0.96,
+    "arm_length": 1.0,
+    "leg_length": 1.02
+  },
+  "face": {
+    "head_shape": "oval",
+    "jaw_structure": "soft",
+    "eye_size": 1.12,
+    "eye_spacing": 1.0,
+    "brow_shape": "thin",
+    "nose_size": 0.85,
+    "mouth_width": 0.95
+  },
+  "appearance": {
+    "haircut": "curls",
+    "hair_color": [
+      0.155,
+      0.085,
+      0.082
+    ],
+    "skin_color": [
+      0.72,
+      0.45,
+      0.32
+    ],
+    "eye_color": [
+      44,
+      87,
+      98
+    ],
+    "freckles": false
+  },
+  "clothing": {
+    "shirt": [
+      0.21,
+      0.17,
+      0.46
+    ],
+    "trim": [
+      0.094,
+      0.083,
+      0.26
+    ],
+    "edge": [
+      0.83,
+      0.61,
+      1.0
+    ],
+    "jeans": [
+      0.12,
+      0.105,
+      0.19
+    ],
+    "shoes": [
+      0.34,
+      0.24,
+      0.61
+    ],
+    "outer_layer": "jacket",
+    "bottoms": "cargo",
+    "footwear": "boots"
+  },
+  "accessories": {
+    "glasses": false,
+    "pack": false,
+    "headphones": false,
+    "hat": "none",
+    "watch": false
+  }
+}

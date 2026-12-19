@@ -1,0 +1,1296 @@
+{
+  "shots": [
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "sneak",
+          "yaw": -12,
+          "pack": true,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          1.18,
+          0.69,
+          4.17
+        ],
+        "target": [
+          0,
+          0.51,
+          0
+        ],
+        "fov": 48,
+        "follow": "josh",
+        "socket": "hip"
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "dash",
+          "yaw": -12,
+          "pack": true,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          1.18,
+          0.69,
+          4.17
+        ],
+        "target": [
+          0,
+          0.51,
+          0
+        ],
+        "fov": 48,
+        "follow": "josh",
+        "socket": "hip"
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "limp",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          1.18,
+          0.69,
+          4.17
+        ],
+        "target": [
+          0,
+          0.51,
+          0
+        ],
+        "fov": 48,
+        "follow": "josh",
+        "socket": "hip"
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "heavy_walk",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          1.18,
+          0.69,
+          4.17
+        ],
+        "target": [
+          0,
+          0.51,
+          0
+        ],
+        "fov": 48,
+        "follow": "josh",
+        "socket": "hip"
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "sidestep",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          1.18,
+          0.69,
+          4.17
+        ],
+        "target": [
+          0,
+          0.51,
+          0
+        ],
+        "fov": 57,
+        "follow": "josh",
+        "socket": "hip"
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "retreat",
+          "yaw": -12,
+          "pack": true,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          1.18,
+          0.69,
+          4.17
+        ],
+        "target": [
+          0,
+          0.51,
+          0
+        ],
+        "fov": 48,
+        "follow": "josh",
+        "socket": "hip"
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "panic",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "flinch",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "cry",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "laugh",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "shrug",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 57
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "exhausted",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          2.05,
+          1.45,
+          4.36
+        ],
+        "target": [
+          0,
+          1.27,
+          0.34
+        ],
+        "fov": 51
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "celebrate",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 57
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "think",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "shiver",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "dizzy",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 57
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "squat",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          2.05,
+          1.45,
+          4.36
+        ],
+        "target": [
+          0,
+          1.27,
+          0.34
+        ],
+        "fov": 51
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "lunge",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          2.05,
+          1.45,
+          4.36
+        ],
+        "target": [
+          0,
+          1.27,
+          0.34
+        ],
+        "fov": 51
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "stretch",
+          "yaw": -12,
+          "pack": false,
+          "headphones": true
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 57
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "jumping_jack",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 57
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "jab",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "dodge",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 63
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "dance",
+          "yaw": -12,
+          "pack": false,
+          "headphones": true
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 57
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "dribble",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "toss",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0,
+          1.48,
+          5.1
+        ],
+        "target": [
+          0,
+          1.65,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "bicep_curl",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "phone",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "call",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "carry",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "check_watch",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "salute",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "clap",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "high_five",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "handshake",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "listen",
+          "yaw": -12,
+          "pack": false,
+          "headphones": true
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "present",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 57
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "bow",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "knock",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "crouch",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          2.05,
+          1.45,
+          4.36
+        ],
+        "target": [
+          0,
+          1.27,
+          0.34
+        ],
+        "fov": 51
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "guard",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "hammer",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "idle",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "jump",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false,
+          "height": 0.53
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 57
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "point",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "reach",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "run",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          1.18,
+          0.69,
+          4.17
+        ],
+        "target": [
+          0,
+          0.51,
+          0
+        ],
+        "fov": 48,
+        "follow": "josh",
+        "socket": "hip"
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "sit",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false,
+          "seat": true
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "walk",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          1.18,
+          0.69,
+          4.17
+        ],
+        "target": [
+          0,
+          0.51,
+          0
+        ],
+        "fov": 48,
+        "follow": "josh",
+        "socket": "hip"
+      }
+    },
+    {
+      "set": "studio",
+      "duration": 2,
+      "actors": [
+        {
+          "id": "josh",
+          "action": "wave",
+          "yaw": -12,
+          "pack": false,
+          "headphones": false
+        }
+      ],
+      "camera": {
+        "eye": [
+          0.19,
+          1.73,
+          4.35
+        ],
+        "target": [
+          0,
+          1.44,
+          0
+        ],
+        "fov": 57
+      }
+    }
+  ]
+}
