@@ -1,95 +1,138 @@
-# PyReels 1.4 Lite · Yüz ve karakter animasyonu
+<p align="center"><img src="docs/media/pyreels.png" width="294" alt="PyReels"></p>
 
-Arşivi yeni bir dizine çıkarın. Python 3.12 kullanarak KURULUM.bat ve STUDIO.bat dosyalarını sırayla açın. Bağımlılıklar zaten kuruluysa STUDIO.bat yeterlidir.
+<h1 align="center">PyReels</h1>
+<p align="center"><strong>Direct short animated films with Python and JSON.</strong><br>
+1.4 Lite &nbsp; · &nbsp; Python 3.11+ &nbsp; · &nbsp; Local rendering &nbsp; · &nbsp; MP4</p>
 
-**Karakter → Yüz ve saç demosu** menüsünde altı plan vardır. İlk iki planda ses, göz ve dudak hareketleri birlikte görülür. Diğer planlarda yaş çizgileri, sakal, uzun saç ve iri vücut kalıbı görülebilir. Oynatma sırasında sadece mevcut plan dönüyorsa “Planı tekrarla” seçimini kapatın.
+<p align="center"><a href="#quickstart">Quickstart</a> · <a href="#ai-agents">AI agents</a> · <a href="#voice">Voice</a> · <a href="README.tr.md">Türkçe</a></p>
 
-**Karakter → Karakter tasarla** penceresinde yaşı, kumaşı, vücut tipini, sakalı ve kırışıklık yoğunluğunu ayarlayın. Modeli uyguladıktan sonra Ctrl+Z ve Ctrl+Y ile işlemi geri alıp yineleyebilirsiniz. JSON kopyasını kaydetmek ayarları kalıcı yapar.
+![Four animated PyReels portraits showing gaze, speech, facial hair and a turning character with a ponytail](docs/media/portraits.gif)
 
-## Oyuncu örneği
+*Four shots from the [12-second portrait demo](projects/town/portrait14.json), shown side by side. The full sequence includes six shots.*
 
-Aşağıdaki nesneyi bir planın actors dizisinde kullanın.
+## Why PyReels?
 
-~~~json
-{
-  "id": "deniz",
-  "action": "idle",
-  "character": {
-    "preset": "man",
-    "age": 52,
-    "build": "athletic",
-    "fabric": "plaid",
-    "beard": "short",
-    "wrinkles": 0.48
-  },
-  "blinks": [0.83, 3.55],
-  "look": [[0, [-0.7, 0]], [1, [0.6, -0.2]], [2, [0, 0]]],
-  "wind": 0.34,
-  "secondary": 1.0
-}
-~~~
+A director asks for one change. “Let her glance away, then smile half a second later.” In PyReels, you can move the smile from `1.44` to `1.94` seconds in a text file. The actor, dialogue and camera settings stay in place. A teammate can review the timing change in Git before anyone renders the final cut.
 
-- **Gözler** ayrı 3B yüzeylerden oluşur. Göz akı, iris, göz bebeği ve ışık yansımaları göz kapaklarının altında kalır. look bakış yönünü, blinks plan içindeki kapanma zamanlarını saniye olarak belirler.
-- **Mimikler** kaş, yanak, çene ve dudak bölgesinde matematiksel ağırlıklarla yüz geometrisini hareket ettirir. Bunlar stilize deformasyonlardır. Anatomik kas ve doku simülasyonu yapılmaz.
-- **Sakal** için auto, none, stubble, short ve full kullanılabilir. Otomatik mod erkek karakterlerde 18 yaşından itibaren kirli, 26 yaşından itibaren kısa, 55 yaşından itibaren dolgun sakal uygular. Yaş eşikleri sanatsal tercihtir. 18 yaşın altında sakal kapalıdır. Renk yaşla açılır. Kıl dokusu çeneyle birlikte hareket eder. Kısa ve dolgun sakal çene hacmini de değiştirir.
-- **Kırışıklıklar** cinsiyetten bağımsızdır. Otomatik ayarda 30 yaş civarında belirmeye başlar. Alın, göz çevresi ve ağız yanlarındaki çizgiler mimiklerle değişir. Studio’daki −1 veya JSON’daki null otomatik ayardır. 0 kapatır ve 1 en belirgin düzeydir.
-- **Saç** bob, ponytail, pigtails ve bun modellerindeki serbest tutamlarda baş hareketi, sönüm, yerçekimi ve rüzgârla bükülür. wind değerini 0 yaparak rüzgârı, secondary değerini 0 yaparak ikincil hareketi kapatabilirsiniz. Kısa geçmiş her karede yeniden hesaplanır. Basit omuz sınırı vardır. Tam saç-gövde çarpışması bulunmadığından keskin dönüşlerde kesişmeler olabilir.
-- **Kıyafet** slim, average, athletic ve heavy kalıplarıyla gövde, kol ve pantolon ağlarını değiştirir. Omuz ve bel kesitleri ağırlık ve kas yoğunluğuna göre de ayarlanır. Dinamik kumaş simülasyonu uygulanmaz.
+PyReels combines stylized 3D characters, 2D graphics and audio in a local Python workflow. Use the desktop Studio to explore a scene, edit JSON directly, or let a coding agent operate the command line. The same project file travels between all three.
 
-Yeni özellikler prosedürel character modelleri içindir. Eski tip Josh sahnelerini dönüştürmek için karakter tasarımından bir model seçin veya oyuncuya character alanı ekleyin. Dışarıdan yüklenmiş GLB modelleri kendi yüz ve iskelet yapılarını kullanır.
+| Production need | What PyReels adds | Trade-off |
+| --- | --- | --- |
+| A recurring cast | Reuse age, build, clothing and facial settings across episodes. | Built-in characters have a stylized look. Imported rigs need their own facial controls. |
+| Dialogue in several languages | Generate mouth animation from each local voice track. | Audio analysis estimates mouth shapes. Check timing on close-ups, especially with music or overlapping voices. |
+| Frequent revisions | Review a contact sheet, render a draft and resume interrupted exports from cache. | Local 3D rendering needs a working OpenGL context. Higher resolutions take longer. |
+| Automated production | Query supported actions and validate generated JSON before rendering. | A valid scene can still have poor framing or awkward motion. Review the preview. |
 
-## Komut satırı
+**Best fit** for recurring vertical series, educational clips and animated storyboards. Projects support up to **300 seconds**. We recommend **60 seconds or less** for quick revisions. For realistic cloth collisions, detailed hair simulation or photorealistic faces, plan for a dedicated 3D workflow.
 
-~~~powershell
-python -m pyreels character create --preset man --age 52 --build athletic --beard short --wrinkles 0.48 -o kisi.json --json
+## Quickstart
+
+Use Git and Python 3.11 or newer. Python 3.12 is a good starting point. Run these commands from a terminal with access to a graphics driver. No hosted AI service or paid API key is required for the demo.
+
+```bash
+git clone https://github.com/DincProductions/PyReels.git
+cd PyReels
+python -m venv .venv
+```
+
+Activate the environment and install the checked-out version using the commands for your platform.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+```
+
+**macOS / Linux**
+
+```bash
+source .venv/bin/activate
+python -m pip install .
+```
+
+### Render the first six shots
+
+Stay in the repository root. Check that `ready.render_3d` is true in the doctor report before continuing.
+
+```bash
+python -m pyreels doctor --json
 python -m pyreels validate projects/town/portrait14.json --json
-python -m projects.town.director --project projects/town/portrait14.json --width 720 --fps 30 --output demo.mp4
-~~~
+python -m pyreels preview projects/town/portrait14.json -o preview_out --width 270 --fps 12 --no-clip --json
+```
+
+Open the generated preview locally at `preview_out/preview.html`. The `--no-clip` option skips video encoding. To inspect motion, export a small MP4.
+
+```bash
+python -m pyreels render projects/town/portrait14.json --width 270 --height 480 --fps 12 -o demo.mp4 --json
+```
+
+Expect **demo.mp4** with 12 seconds of animation at 12 fps, or 144 frames. For a higher-resolution export, use `--width 1080 --height 1920 --fps 30` and a new output filename.
+
+Prefer a window? Run `python -m projects.town.studio` and select **Karakter → Yüz ve saç demosu** in the Turkish interface.
+
+## Direct a performance
+
+![The same actor glances sideways, refocuses, blinks and smiles](docs/media/gaze.jpg)
+
+*Opening shot at 0.00, 0.47, 0.83 and 1.73 seconds.*
+
+Here are the relevant fields from the [first actor](projects/town/portrait14.json). Keyframe times are measured in seconds from the start of the shot.
+
+```json
+{
+  "id": "lead",
+  "character": { "preset": "woman", "build": "slim", "age": 29 },
+  "action": "idle",
+  "blinks": [0.83],
+  "look": [[0, [-0.75, 0.25]], [0.45, [0.55, -0.31]], [1.2, [0, 0]]],
+  "mood": [[0, "neutral"], [0.6, "focus"], [1.44, "happy"]]
+}
+```
+
+To try the timing change, duplicate `portrait14.json` **in the same directory** so its relative audio paths still work. Change the first actor’s final mood key to `[1.94, "happy"]`. Validate and render the copy with a different output name. Compare the last half-second of shot one.
+
+## AI agents
+
+A coding agent with Git, a shell and Python can clone this public repository and operate PyReels through files. A text-only assistant can draft the JSON for you to run locally. Rendering also requires a compatible graphics environment.
+
+**Copy this task into your agent**
+
+```text
+Clone https://github.com/DincProductions/PyReels.git into a new workspace.
+Read README.md and AGENTS.md. Install the checkout in a virtual environment.
+Run python -m pyreels doctor --json. If 3D is unavailable, report the blocker.
+Inspect capabilities and schema with --json before choosing actions.
+Copy projects/town/portrait14.json to projects/town/my_take.json.
+In shot one only, delay the happy key from 1.44 to 1.94 seconds.
+Validate my_take.json and fix any validation errors in the copy.
+Render the copy at 270x480 and 12 fps to my_take.mp4.
+Return the changed JSON path, the MP4 path and the final render status.
+Keep the original intact. Do not publish or upload anything.
+```
+
+Discover the commands and fields supported by the installed version.
+
+```bash
+python -m pyreels capabilities --json
+python -m pyreels schema --json
+```
+
+Check `valid` after validation. A render can return `ok: true` while its status is still `in_progress`. If paused, rerun the same render command with the same cache. Confirm `status: "complete"` and verify the MP4 exists before reporting success. See [AGENTS.md](AGENTS.md) for the wider workflow.
+
+## Voice
+
+Export a clean MP3 or WAV from ElevenLabs or another voice tool. Place it in the repository root as `speech.mp3` or substitute its actual path. PyReels analyzes the local recording and creates a speaking character project.
+
+```bash
+python -m pyreels lipsync project speech.mp3 --model woman -o film/project.json --json
+python -m pyreels validate film/project.json --json
+python -m pyreels render film/project.json --width 720 --height 1280 --fps 30 -o film.mp4 --json
+```
+
+Choose a preset with `--model` from `woman`, `man`, `girl`, `boy`, `teen`, `baby`, `elder_woman` or `elder_man`. Use a separate dialogue track for the clearest mouth movement.
 
 ---
 
-# PyReels 1.3 Lite
+[DincProductions](https://github.com/DincProductions) · [GitHub](https://github.com/DincProductions/PyReels) · [Issues](https://github.com/DincProductions/PyReels/issues)
 
-[Windows ve Türkçe kullanım kılavuzu](README_TR.md)
-
-Projects can run for up to 300 seconds. 60 seconds is recommended. Use the **ElevenLabs / Ses** menu or run `python -m pyreels lipsync project speech.mp3 --model woman -o film/project.json --json`. Eight age-based character presets and seven fabrics are demonstrated in `projects/town/people.json`.
-
-## Previous release notes
-
-# PyReels v1.2.0 — AI-Operable 3D & 2D Video Production Engine
-
-PyReels is a standalone, Python + ModernGL 3D & 2D video engine built for AI agents and automated pipelines to produce cinematic short films and vertical YouTube Shorts (`1080×1920`, 30 FPS) with zero external 3D suites (no Blender/Unity/Unreal required) and zero mandatory cloud APIs.
-
-## Key Features (v1.2.0)
-- **Character System 2.0 (`pyreels/character.py`):** Full parametric anatomy (`height`, `weight`, `muscle_density`, `shoulder_width`, `arm_length`, `leg_length`, head/jaw/eye/brow/nose/mouth), 5 styles (`blocky`, `stylized_cartoon`, `low_poly`, `semi_realistic`, `gltf`), layered clothing/accessories, and persistent JSON identity.
-- **Universal Skeleton & Rigging 2.0 (`pyreels/rig.py`):** 26-bone hierarchy, FK + Two-Bone IK (pole vector + anatomical constraints) + FABRIK multi-bone IK, foot placement, hand targeting, look-at distribution, quaternion SLERP, root motion, skeleton retargeting, and 3D skeleton debug visualization.
-- **Facial Animation Engine (`pyreels/facial.py`):** 21 independent facial channels, simultaneous multi-expression layering (fear + speaking + blinking + gaze), `[0, 1]` emotion intensity, posture coupling, glTF/ARKit morph targets, and procedural `paint_face_v2`.
-- **Automatic Lip Sync (`pyreels/lipsync.py`):** Local WAV/MP3/OGG decoding (ElevenLabs-ready), 13 canonical visemes (`SIL`, `AA`, `EE`, `IH`, `OH`, `OU`, `MBP`, `FV`, `L`, `SZ`, `TD`, `KG`, `WQ`), spectral formant + transcript-aligned + explicit amplitude fallback modes, coarticulation, JSON caching, and manual viseme overrides.
-- **Animation Engine 2.0 & Procedural Acting (`pyreels/anim_graph.py`, `actions_v12.py`, `acting.py`):** **105 distinct actions**, multi-layer Animation Graph (override, additive, 1D/2D blend trees, masks, events, easing), and deterministic seeded micro-acting (blinks, breathing, gaze, speaking gestures, reflexes, personality, fatigue).
-- **Character Interaction & Timeline Events (`pyreels/interaction.py`, `timeline_events.py`):** Sockets, contact constraints, pick-up, door opening, chair sitting, two-character handshake/hug/object hand-off, vehicle entry, flashlight & phone props, and seekable timeline events.
-- **AI Agent CLI & Animation QC (`pyreels/cli.py`, `anim_qc.py`, `lint.py`):** Full `--json` CLI (`doctor`, `capabilities`, `schema`, `validate`, `estimate`, `preview`, `lint`, `render`, `compile`, `character`, `animation`, `lipsync`, `rig`) + 14-rule Animation QC with safe deterministic `--auto-fix`.
-
-## Quick Start
-```bash
-pip install .
-pyreels doctor --json
-pyreels character create --name Alex --style semi_realistic --preset survivor -o alex.character.json --json
-pyreels animation list --json
-pyreels lipsync generate voice.mp3 -o voice_lipsync.json --json
-pyreels validate project.json --json
-pyreels animation validate project.json --json
-pyreels preview project.json -o preview_out --json
-pyreels lint project.json --json
-pyreels render project.json -o final.mp4 --width 1080 --height 1920 --fps 30 --json
-```
-
-## Documentation
-- [API Reference](docs/API_REFERENCE.md)
-- [Character System 2.0](docs/CHARACTER_SYSTEM.md)
-- [Animation System 2.0](docs/ANIMATION_SYSTEM.md)
-- [Facial Animation Engine](docs/FACIAL_ANIMATION.md)
-- [Automatic Lip Sync](docs/LIP_SYNC.md)
-- [AI Agent Guide](docs/AI_AGENT_GUIDE.md) & [AGENTS.md](AGENTS.md)
-- [Migration Guide](docs/MIGRATION_GUIDE.md)
-- [Performance Report](docs/PERFORMANCE_REPORT.md)
-- [Changelog](CHANGELOG.md)
