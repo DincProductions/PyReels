@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/media/pyreels.png" width="294" alt="PyReels"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/DincProductions/PyReels/refs/heads/main/docs/media/pyreels.png" width="294" alt="PyReels"></p>
 
 <h1 align="center">PyReels</h1>
 <p align="center"><strong>Direct short animated films with Python and JSON.</strong><br>
