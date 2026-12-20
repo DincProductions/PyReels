@@ -27,6 +27,14 @@ PyReels combines stylized 3D characters, 2D graphics and audio in a local Python
 
 ## Quickstart
 
+Install the published package from PyPI (Python 3.11 or newer):
+
+```bash
+pip install pyreels
+```
+
+For the repository demo:
+
 Use Git and Python 3.11 or newer. Python 3.12 is a good starting point. Run these commands from a terminal with access to a graphics driver. No hosted AI service or paid API key is required for the demo.
 
 ```bash
