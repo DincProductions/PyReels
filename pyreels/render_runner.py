@@ -38,6 +38,12 @@ def render_single_frame_rgb(
     raw = json.loads(Path(project_path).read_text(encoding="utf-8-sig"))
     mode = raw.get("mode", "3d")
 
+    if mode == "2d":
+        from .engine2d import render_2d_frame
+
+        rgb = render_2d_frame(raw, t, width, height, base_dir=Path(project_path).resolve().parent, clean=clean)
+        return rgb, None
+
     if mode == "motion_graphics" or all(s.get("set") == "none" for s in raw.get("shots", [])):
         from .layers2d import render_motion_graphics_frame
 
@@ -52,12 +58,20 @@ def render_single_frame_rgb(
     objects, cam, style, post = proj.evaluate(t)
     rgb = engine.render_frame(objects, cam, style, post, t)
     passes = engine.passes(objects, cam) if want_passes else None
+    if raw.get("actors2d") or any(s.get("actors2d") for s in raw.get("shots", [])):
+        from .hybrid25d import composite_hybrid_actors_2d
+
+        rgb = composite_hybrid_actors_2d(rgb, raw, cam, t)
     if not clean:
         rgb = backend.apply_overlays(rgb, t, proj, clean)
     if raw.get("layers") or any(s.get("layers") for s in raw.get("shots", [])):
         from .layers2d import composite_project_layers
 
         rgb = composite_project_layers(rgb, raw, t, base_dir=Path(project_path).resolve().parent)
+    if raw.get("subtitles") or any(s.get("subtitles") for s in raw.get("shots", [])):
+        from .subtitles import composite_subtitles_2d
+
+        rgb = composite_subtitles_2d(rgb, raw, t)
     return rgb, passes
 
 
@@ -80,7 +94,7 @@ def estimate_render(
     total_frames = max(1, int(round(total_dur * fps)))
     probe_height = max(16, int(round(probe_width * target_height / target_width)) // 2 * 2)
 
-    is_2d = raw.get("mode") == "motion_graphics" or all(s.get("set") == "none" for s in raw.get("shots", []))
+    is_2d = raw.get("mode") in ("2d", "motion_graphics") or all(s.get("set") == "none" for s in raw.get("shots", []))
     engine = None if is_2d else backend.create_engine(probe_width, probe_height)
     proj = None if is_2d else backend.load_project(engine, Path(project_path))
 
@@ -170,7 +184,7 @@ def render_project_resumable(
     manifest.setdefault("total_frames", total_frames)
     manifest.setdefault("completed_frames", 0)
 
-    is_2d = raw.get("mode") == "motion_graphics" or all(s.get("set") == "none" for s in raw.get("shots", []))
+    is_2d = raw.get("mode") in ("2d", "motion_graphics") or all(s.get("set") == "none" for s in raw.get("shots", []))
     engine = None if is_2d else backend.create_engine(width, height)
     proj = None if is_2d else backend.load_project(engine, Path(project_path))
 

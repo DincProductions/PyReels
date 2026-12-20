@@ -25,7 +25,9 @@ SUPPORTED_SCHEMA_VERSIONS = {"1.0", "1.1"}
 
 
 def _all_valid_sets() -> set[str]:
-    valid = set(SET_CATALOG.keys())
+    from .modeling3d import ENVIRONMENT_KITS_3D
+
+    valid = set(SET_CATALOG.keys()) | set(ENVIRONMENT_KITS_3D.keys())
     for meta in SET_CATALOG.values():
         for alias in meta.get("aliases", []):
             valid.add(alias)
@@ -80,7 +82,7 @@ def project_schema() -> dict[str, Any]:
         "properties": {
             "schema_version": {"type": "string", "enum": ["1.0", "1.1"], "default": SCHEMA_VERSION},
             "branding": {"type": "boolean", "default": True, "description": "Show or hide the PyReels version badge overlay."},
-            "mode": {"type": "string", "enum": ["3d", "motion_graphics"], "default": "3d"},
+            "mode": {"type": "string", "enum": ["3d", "motion_graphics", "2d"], "default": "3d"},
             "width": {"type": "integer", "minimum": 120, "maximum": 4096, "default": 1080},
             "height": {"type": "integer", "minimum": 120, "maximum": 4096, "default": 1920},
             "fps": {"type": "integer", "minimum": 12, "maximum": 120, "default": 30},
@@ -317,14 +319,14 @@ def validate_project(
         )
 
     mode = migrated.get("mode", "3d")
-    if mode not in ("3d", "motion_graphics"):
+    if mode not in ("3d", "motion_graphics", "2d"):
         errors.append(
             _err(
                 "/mode",
                 "Invalid project mode.",
                 invalid_value=mode,
-                valid_options=["3d", "motion_graphics"],
-                did_you_mean=_suggest(str(mode), ["3d", "motion_graphics"]),
+                valid_options=["3d", "motion_graphics", "2d"],
+                did_you_mean=_suggest(str(mode), ["3d", "motion_graphics", "2d"]),
             )
         )
 
@@ -521,7 +523,10 @@ def validate_project(
                 elif check_files and resolved is not None and not resolved.is_file():
                     errors.append(_err(f"{ap}/bvh", f"BVH file not found: '{actor['bvh']}'.", invalid_value=actor["bvh"]))
 
-        # Assets (glTF / GLB)
+        # Assets (glTF / GLB or procedural asset3d + materials_v2)
+        from .materials_v2 import PBR_MATERIAL_KINDS
+        from .modeling3d import ASSETS_3D_CATALOG
+
         assets = shot.get("assets", [])
         if not isinstance(assets, list):
             errors.append(_err(f"{sp}/assets", "'assets' must be a list."))
@@ -530,6 +535,16 @@ def validate_project(
             gp = f"{sp}/assets/{gi}"
             if not isinstance(asset, dict):
                 errors.append(_err(gp, "Asset must be an object."))
+                continue
+            if "asset3d" in asset:
+                a3d = str(asset["asset3d"]).strip().lower()
+                a3d_norm = a3d[5:] if a3d.startswith("prop_") and a3d[5:] in ASSETS_3D_CATALOG else a3d
+                if a3d_norm not in ASSETS_3D_CATALOG:
+                    valid_a3d = sorted(ASSETS_3D_CATALOG.keys())
+                    errors.append(_err(f"{gp}/asset3d", f"Unknown procedural 3D asset '{asset['asset3d']}'.", invalid_value=asset["asset3d"], valid_options=valid_a3d, did_you_mean=_suggest(a3d, valid_a3d)))
+                mat = asset.get("material")
+                if mat is not None and str(mat).strip().lower() not in PBR_MATERIAL_KINDS:
+                    errors.append(_err(f"{gp}/material", f"Unknown procedural PBR material '{mat}'.", invalid_value=mat, valid_options=list(PBR_MATERIAL_KINDS)))
                 continue
             src = asset.get("src")
             ok, reason, resolved = check_safe_path(src, base_dir)

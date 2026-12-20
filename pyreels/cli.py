@@ -300,10 +300,58 @@ def _cmd_rig(args: argparse.Namespace) -> tuple[int, dict[str, Any]]:
     return (EXIT_OK if val["valid"] else EXIT_VALIDATION), val
 
 
+def _cmd_template(args: argparse.Namespace) -> tuple[int, dict[str, Any]]:
+    from .shorts_templates import build_shorts_template, list_shorts_templates
+
+    action = args.tpl_cmd
+    if action == "list":
+        tpls = list_shorts_templates()
+        return EXIT_OK, {"count": len(tpls), "templates": tpls}
+    if action == "create":
+        try:
+            proj = build_shorts_template(args.name, title=args.title, branding=bool(args.branding))
+        except ValueError as exc:
+            raise PyReelsError(str(exc), code="UNKNOWN_TEMPLATE", exit_code=EXIT_VALIDATION) from exc
+        out_path = Path(args.output).resolve()
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(proj, ensure_ascii=False, indent=2), encoding="utf-8")
+        return EXIT_OK, {
+            "template": args.name,
+            "written_to": str(out_path),
+            "mode": proj["mode"],
+            "shots": len(proj["shots"]),
+        }
+    raise PyReelsError(f"Unknown template subcommand '{action}'.", code="CLI_ERROR", exit_code=EXIT_VALIDATION)
+
+
+def _cmd_assets3d(args: argparse.Namespace) -> tuple[int, dict[str, Any]]:
+    from .modeling3d import build_3d_asset, list_3d_assets
+
+    action = args.a3d_cmd
+    if action == "list":
+        items = list_3d_assets()
+        return EXIT_OK, {"count": len(items), "assets": items}
+    if action == "inspect":
+        try:
+            mesh = build_3d_asset(args.name)
+        except ValueError as exc:
+            raise PyReelsError(str(exc), code="UNKNOWN_ASSET", exit_code=EXIT_VALIDATION) from exc
+        bmin = mesh[:, :3].min(axis=0).tolist() if len(mesh) else [0.0, 0.0, 0.0]
+        bmax = mesh[:, :3].max(axis=0).tolist() if len(mesh) else [0.0, 0.0, 0.0]
+        return EXIT_OK, {
+            "name": args.name,
+            "vertex_count": int(len(mesh)),
+            "triangle_count": int(len(mesh) // 3),
+            "bbox_min": [round(float(v), 4) for v in bmin],
+            "bbox_max": [round(float(v), 4) for v in bmax],
+        }
+    raise PyReelsError(f"Unknown assets3d subcommand '{action}'.", code="CLI_ERROR", exit_code=EXIT_VALIDATION)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="pyreels",
-        description="PyReels 1.1 — AI-operable 3D & 2D YouTube Shorts video engine.",
+        description="PyReels 1.5 — AI-operable 2D & 3D YouTube Shorts video engine.",
     )
     parser.add_argument("--json", dest="json_output", action="store_true", help="Emit versioned machine-readable JSON.")
 
@@ -474,6 +522,33 @@ def build_parser() -> argparse.ArgumentParser:
     pr_va.add_argument("--gltf", help="Optional glTF/GLB file to validate.")
     add_json_flag(pr_va)
     pr_va.set_defaults(func=_cmd_rig)
+
+    # v1.5 Viral YouTube Shorts 2D Templates CLI
+    p_tpl = sub.add_parser("template", help="List or scaffold viral YouTube Shorts 2D projects.")
+    tpl_sub = p_tpl.add_subparsers(dest="tpl_cmd", required=True)
+    pt_ls = tpl_sub.add_parser("list", help="List built-in viral 2D Shorts templates.")
+    add_json_flag(pt_ls)
+    pt_ls.set_defaults(func=_cmd_template)
+
+    pt_cr = tpl_sub.add_parser("create", help="Create a ready-to-render 2D Shorts project JSON from a template.")
+    pt_cr.add_argument("name", help="Template name (e.g. stickman_story, explainer_facts, quiz_countdown, ranking_bars, dialogue_sketch, kinetic_quote).")
+    pt_cr.add_argument("-o", "--output", required=True, help="Output project JSON path.")
+    pt_cr.add_argument("--title", help="Optional custom headline title.")
+    pt_cr.add_argument("--branding", action="store_true", help="Include PyReels version badge overlay.")
+    add_json_flag(pt_cr)
+    pt_cr.set_defaults(func=_cmd_template)
+
+    # v2.0 Phase 1 Procedural 3D Asset Library CLI
+    p_a3d = sub.add_parser("assets3d", help="List or inspect built-in v2.0 procedural 3D assets.")
+    a3d_sub = p_a3d.add_subparsers(dest="a3d_cmd", required=True)
+    pa3_ls = a3d_sub.add_parser("list", help="List built-in procedural 3D assets.")
+    add_json_flag(pa3_ls)
+    pa3_ls.set_defaults(func=_cmd_assets3d)
+
+    pa3_in = a3d_sub.add_parser("inspect", help="Inspect vertex/triangle count and bounding box of a 3D asset.")
+    pa3_in.add_argument("name", help="Asset name (e.g. streetlamp, car_stylized, tree_stylized).")
+    add_json_flag(pa3_in)
+    pa3_in.set_defaults(func=_cmd_assets3d)
 
     return parser
 

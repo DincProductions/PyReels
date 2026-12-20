@@ -214,7 +214,7 @@ def lint_project(
             add("error", "audio.missing", f"Referenced audio file not found: {audio_rel}", code="AUDIO_MISSING")
 
     # 4. Visual AOV mask, head-crop, depth, and exposure checks (multi-sample per shot)
-    is_2d = raw.get("mode") == "motion_graphics" or all(s.get("set") == "none" for s in shots)
+    is_2d = raw.get("mode") in ("2d", "motion_graphics") or all(s.get("set") == "none" for s in shots)
     shot_metrics: list[dict[str, Any]] = []
     if check_visual and not is_2d and shots and total_dur<=300:
         engine = backend.create_engine(width, height)
