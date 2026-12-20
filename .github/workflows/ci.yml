@@ -17,7 +17,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1-mesa-dri libegl-mesa0
       - run: python -m pip install .
       - run: python -m unittest discover -v
-      - run: python -m projects.town.director --project projects/town/rc.json --frame 5.1 --width 180 --output check.png --passes check
+      - run: python -m pyreels.town.director --project pyreels/town/rc.json --frame 5.1 --width 180 --output check.png --passes check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
