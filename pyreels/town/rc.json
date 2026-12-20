@@ -1,0 +1,405 @@
+{
+  "audio": "mix.wav",
+  "voice": "elevenlabs_vo.mp3",
+  "shots": [
+    {
+      "title": "SKIN + MORPH",
+      "set": "violet",
+      "duration": 2,
+      "camera": {
+        "eye": [
+          [
+            0,
+            [
+              -0.42,
+              1.83,
+              4.12
+            ]
+          ],
+          [
+            2,
+            [
+              0.46,
+              1.97,
+              3.87
+            ]
+          ]
+        ],
+        "target": [
+          0,
+          1.65,
+          0
+        ],
+        "fov": 46
+      },
+      "actors": [],
+      "assets": [
+        {
+          "id": "pip",
+          "src": "pip.glb",
+          "pos": [
+            0,
+            1.8,
+            0
+          ],
+          "speak": true,
+          "yaw": [
+            [
+              0,
+              -15
+            ],
+            [
+              2,
+              19
+            ]
+          ]
+        }
+      ],
+      "index": "01"
+    },
+    {
+      "index": "02",
+      "title": "VOICE TO FACE",
+      "set": "studio",
+      "duration": 2.0,
+      "camera": {
+        "eye": {
+          "mode": "bezier",
+          "keys": [
+            [
+              0,
+              [
+                -0.74,
+                2.1,
+                2.57
+              ],
+              [
+                0.2,
+                0,
+                0.54,
+                1
+              ]
+            ],
+            [
+              2,
+              [
+                0.4,
+                2.1,
+                2.48
+              ]
+            ]
+          ]
+        },
+        "target": [
+          0,
+          2.0,
+          0
+        ],
+        "fov": 46
+      },
+      "actors": [
+        {
+          "id": "josh",
+          "action": "idle",
+          "pack": true,
+          "look": [
+            [
+              0,
+              [
+                -0.48,
+                -0.45
+              ]
+            ],
+            [
+              0.65,
+              [
+                -0.31,
+                -0.42
+              ]
+            ],
+            [
+              0.8,
+              [
+                0.29,
+                0.02
+              ]
+            ],
+            [
+              1.72,
+              [
+                0.25,
+                0.04
+              ]
+            ]
+          ],
+          "blinks": [
+            0.74
+          ],
+          "mood": [
+            [
+              0,
+              "worried"
+            ],
+            [
+              0.85,
+              "focus"
+            ],
+            [
+              1.58,
+              "smirk"
+            ]
+          ],
+          "speech": [
+            [
+              0,
+              1.75
+            ]
+          ]
+        }
+      ],
+      "post": {
+        "dof_str": 1.12,
+        "bloom": 0.148
+      }
+    },
+    {
+      "title": "BVH RETARGET",
+      "set": "studio",
+      "duration": 2,
+      "camera": {
+        "eye": [
+          [
+            0,
+            [
+              1.41,
+              1.71,
+              4.57
+            ]
+          ],
+          [
+            2,
+            [
+              -0.45,
+              1.63,
+              4.72
+            ]
+          ]
+        ],
+        "target": [
+          0.34,
+          1.26,
+          0
+        ],
+        "fov": 49
+      },
+      "actors": [
+        {
+          "id": "josh",
+          "bvh": "reach.bvh",
+          "action": "idle",
+          "mood": [
+            [
+              0,
+              "smirk"
+            ]
+          ],
+          "glasses": true
+        }
+      ],
+      "index": "03"
+    },
+    {
+      "index": "04",
+      "title": "TOON SHADING",
+      "set": "violet",
+      "duration": 2.0,
+      "camera": {
+        "eye": [
+          [
+            0,
+            [
+              -1.48,
+              1.58,
+              3.86
+            ]
+          ],
+          [
+            2,
+            [
+              1.22,
+              1.65,
+              4.37
+            ]
+          ]
+        ],
+        "target": [
+          0,
+          1.3,
+          0.09
+        ],
+        "fov": 57
+      },
+      "actors": [
+        {
+          "id": "josh",
+          "action": "jab",
+          "cycles": 2
+        }
+      ],
+      "post": {
+        "dof_str": 1.12,
+        "bloom": 0.148,
+        "toon": 0.89
+      }
+    },
+    {
+      "index": "05",
+      "title": "STATE BLEND",
+      "set": "violet",
+      "duration": 2.0,
+      "camera": {
+        "eye": [
+          [
+            0,
+            [
+              -0.71,
+              1.38,
+              4.9
+            ]
+          ],
+          [
+            2,
+            [
+              0.64,
+              1.44,
+              4.96
+            ]
+          ]
+        ],
+        "target": [
+          0,
+          1.28,
+          0
+        ],
+        "fov": 52
+      },
+      "actors": [
+        {
+          "id": "josh",
+          "action": "dance",
+          "cycles": 2,
+          "headphones": true,
+          "colors": {
+            "shirt": "#633ED3",
+            "trim": "#392484",
+            "edge": "#FFBE39"
+          },
+          "controller": {
+            "initial": "idle",
+            "events": [
+              [
+                0.25,
+                {
+                  "energy": 1
+                }
+              ]
+            ],
+            "rules": [
+              {
+                "when": [
+                  "energy",
+                  ">",
+                  0.5
+                ],
+                "to": "dance",
+                "fade": 0.38
+              }
+            ]
+          }
+        }
+      ],
+      "post": {
+        "dof_str": 1.12,
+        "bloom": 0.148
+      }
+    },
+    {
+      "index": "06",
+      "title": "DUAL RIG",
+      "set": "studio",
+      "duration": 2.0,
+      "camera": {
+        "eye": [
+          [
+            0,
+            [
+              0.86,
+              1.51,
+              5.47
+            ]
+          ],
+          [
+            0.84,
+            [
+              0.04,
+              1.56,
+              5.45
+            ]
+          ],
+          [
+            2,
+            [
+              -0.58,
+              1.63,
+              5.26
+            ]
+          ]
+        ],
+        "target": [
+          0,
+          1.42,
+          0
+        ],
+        "fov": 53
+      },
+      "actors": [
+        {
+          "id": "josh",
+          "action": "celebrate",
+          "mood": [
+            [
+              0,
+              "focus"
+            ],
+            [
+              0.69,
+              "happy"
+            ],
+            [
+              1.8,
+              "smirk"
+            ]
+          ]
+        }
+      ],
+      "post": {
+        "dof_str": 1.12,
+        "bloom": 0.148
+      },
+      "assets": [
+        {
+          "id": "pip",
+          "src": "pip.glb",
+          "pos": [
+            0.8,
+            1.19,
+            0.17
+          ],
+          "speak": false,
+          "yaw": -31,
+          "scale": 0.49
+        }
+      ]
+    }
+  ]
+}
