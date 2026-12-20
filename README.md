@@ -48,7 +48,7 @@ Give PyReels to any AI agent (ChatGPT, Claude, Gemini, Cursor, Antigravity), cho
 
 Python **3.11+** is required.
 
-PyPI currently provides 1.4.0. To install 1.5.1, use a source checkout and `pip install .`.
+Install from PyPI or from a source checkout:
 
 ```bash
 pip install pyreels
