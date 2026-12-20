@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.1",
+  "mode": "3d",
+  "branding": false,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "audio": "narration_demo.wav",
+  "custom_sets": {
+    "cozy_kitchen": {
+      "lighting": {
+        "sky_zenith": [0.76, 0.85, 0.94],
+        "sky_horizon": [0.96, 0.90, 0.78],
+        "sun_dir": [-0.62, 0.65, 0.44],
+        "sun_col": [1.0, 0.92, 0.78],
+        "sun_strength": 1.35,
+        "ambient": 0.42,
+        "exposure": 1.02,
+        "fog_density": 0.008,
+        "pt_pos": [[-2.4, 2.2, 0.4], [0.0, 2.8, -0.5]],
+        "pt_col": [[2.2, 1.85, 1.25], [1.1, 1.05, 0.95]]
+      },
+      "primitives": [
+        {"type": "box", "pos": [0.0, -0.05, -0.5], "size": [7.0, 0.10, 7.0], "color": [0.64, 0.40, 0.26], "roughness": 0.58},
+        {"type": "box", "pos": [0.0, 1.8, -2.55], "size": [7.0, 3.8, 0.14], "color": [0.52, 0.63, 0.53], "roughness": 0.78},
+        {"type": "box", "pos": [-3.05, 1.8, -0.2], "size": [0.14, 3.8, 6.0], "color": [0.56, 0.66, 0.56], "roughness": 0.78},
+        {"type": "box", "pos": [3.05, 1.8, -0.2], "size": [0.14, 3.8, 6.0], "color": [0.52, 0.62, 0.52], "roughness": 0.78},
+        {"type": "box", "pos": [0.0, 3.55, -0.5], "size": [7.0, 0.12, 7.0], "color": [0.95, 0.93, 0.88], "roughness": 0.85},
+
+        {"type": "box", "pos": [-0.45, 0.45, -2.05], "size": [3.6, 0.90, 0.76], "color": [0.92, 0.89, 0.81], "roughness": 0.55},
+        {"type": "box", "pos": [-0.45, 0.93, -2.02], "size": [3.72, 0.07, 0.84], "color": [0.36, 0.22, 0.12], "roughness": 0.35},
+        {"type": "box", "pos": [-0.45, 1.48, -2.44], "size": [3.6, 0.98, 0.05], "color": [0.94, 0.93, 0.88], "roughness": 0.42},
+        {"type": "box", "pos": [-1.25, 2.35, -2.22], "size": [1.5, 0.82, 0.44], "color": [0.92, 0.89, 0.81], "roughness": 0.55},
+        {"type": "box", "pos": [0.55, 2.35, -2.22], "size": [1.5, 0.82, 0.44], "color": [0.92, 0.89, 0.81], "roughness": 0.55},
+
+        {"type": "box", "pos": [1.95, 1.10, -2.00], "size": [0.95, 2.20, 0.85], "color": [0.85, 0.87, 0.89], "roughness": 0.28, "metallic": 0.25},
+        {"type": "box", "pos": [1.55, 1.35, -1.56], "size": [0.04, 0.55, 0.05], "color": [0.65, 0.68, 0.72], "metallic": 0.8, "roughness": 0.2},
+
+        {"type": "box", "pos": [-2.94, 1.85, -0.45], "size": [0.06, 1.55, 1.45], "color": [1.0, 0.96, 0.84], "emission": 1.6, "no_shadow": true},
+        {"type": "box", "pos": [-2.90, 1.85, -0.45], "size": [0.07, 1.62, 0.07], "color": [0.94, 0.92, 0.86], "roughness": 0.5},
+        {"type": "box", "pos": [-2.90, 1.85, -0.45], "size": [0.07, 0.07, 1.52], "color": [0.94, 0.92, 0.86], "roughness": 0.5},
+
+        {"type": "cyl", "pos": [-1.45, 1.06, -1.95], "size": [0.16, 0.20, 0.16], "color": [0.76, 0.42, 0.28], "roughness": 0.6},
+        {"type": "sphere", "pos": [-1.45, 1.28, -1.95], "size": [0.24, 0.24, 0.24], "color": [0.22, 0.56, 0.28], "roughness": 0.65},
+        {"type": "box", "pos": [-0.35, 1.12, -1.98], "size": [0.34, 0.26, 0.22], "color": [0.82, 0.26, 0.22], "roughness": 0.28, "metallic": 0.3},
+        {"type": "box", "pos": [0.55, 1.08, -1.96], "size": [0.42, 0.18, 0.28], "color": [0.90, 0.88, 0.84], "roughness": 0.35, "metallic": 0.2},
+        {"type": "box", "pos": [-1.25, 2.10, -1.99], "size": [0.18, 0.03, 0.03], "color": [0.78, 0.62, 0.32], "metallic": 0.8, "roughness": 0.25},
+        {"type": "box", "pos": [0.55, 2.10, -1.99], "size": [0.18, 0.03, 0.03], "color": [0.78, 0.62, 0.32], "metallic": 0.8, "roughness": 0.25},
+        {"type": "box", "pos": [-1.05, 0.72, -1.66], "size": [0.22, 0.03, 0.03], "color": [0.78, 0.62, 0.32], "metallic": 0.8, "roughness": 0.25},
+        {"type": "box", "pos": [0.25, 0.72, -1.66], "size": [0.22, 0.03, 0.03], "color": [0.78, 0.62, 0.32], "metallic": 0.8, "roughness": 0.25},
+
+        {"type": "cyl", "pos": [0.05, 0.035, 0.35], "size": [0.10, 0.07, 0.10], "color": [0.12, 0.36, 0.88], "roughness": 0.18},
+        {"type": "box", "pos": [-0.12, 0.015, 0.44], "size": [0.09, 0.02, 0.07], "rot": [0, 32, 0], "color": [0.14, 0.40, 0.92], "roughness": 0.18},
+        {"type": "box", "pos": [0.20, 0.015, 0.42], "size": [0.08, 0.02, 0.06], "rot": [0, -24, 0], "color": [0.14, 0.40, 0.92], "roughness": 0.18}
+      ]
+    }
+  },
+  "shots": [
+    {
+      "index": "01",
+      "title": "The Broken Mug",
+      "set": "cozy_kitchen",
+      "duration": 3.0,
+      "camera": {
+        "eye": [[0.0, [0.0, 1.42, 4.35]], [3.0, [0.0, 1.38, 4.10]]],
+        "target": [0.0, 0.96, 0.0],
+        "fov": 45
+      },
+      "actors2d": [
+        {
+          "id": "leo",
+          "style": "flat_cel_hybrid",
+          "pos": [-0.45, 0.0, 0.10],
+          "scale": 1.0,
+          "facing": 1,
+          "hair_style": "spiky_swept",
+          "shirt": "#E85D4A",
+          "pants": "#1E3A5F",
+          "bottom": "shorts",
+          "action": "guilty_shrug",
+          "expression": "guilty",
+          "sweat_drop": true,
+          "look_x": 0.5,
+          "look_y": 0.4
+        },
+        {
+          "id": "maya",
+          "style": "flat_cel_hybrid",
+          "pos": [0.48, 0.0, 0.05],
+          "scale": 1.0,
+          "facing": -1,
+          "hair_style": "bob_bangs",
+          "shirt": "#EAB308",
+          "pants": "#4C1D95",
+          "bottom": "skirt",
+          "action": "point",
+          "expression": "angry",
+          "look_x": -0.6,
+          "look_y": 0.2
+        }
+      ],
+      "subtitles": [
+        {"preset": "quick_1word", "text": "HE BROKE HER FAVORITE MUG!", "start": 0.0, "end": 3.0}
+      ]
+    },
+    {
+      "index": "02",
+      "title": "First Lie Shrink",
+      "set": "cozy_kitchen",
+      "duration": 3.5,
+      "camera": {
+        "eye": [0.0, 1.35, 4.10],
+        "target": [[0.0, [0.0, 0.95, 0.0]], [3.5, [0.0, 0.78, 0.0]]],
+        "fov": 45
+      },
+      "actors2d": [
+        {
+          "id": "leo",
+          "style": "flat_cel_hybrid",
+          "pos": [-0.45, 0.0, 0.10],
+          "scale": {"keys": [[0.0, 1.0], [1.0, 1.0], [2.4, 0.56], [3.5, 0.56]], "ease": "ease_in_out"},
+          "facing": 1,
+          "hair_style": "spiky_swept",
+          "shirt": "#E85D4A",
+          "pants": "#1E3A5F",
+          "bottom": "shorts",
+          "action": [[0.0, "talk"], [1.1, "shocked_spread"], [2.5, "look_down"]],
+          "expression": [[0.0, "smug"], [1.1, "shocked"]],
+          "sweat_drop": true,
+          "look_x": 0.4,
+          "look_y": [[0.0, 0.0], [2.2, 0.8]]
+        },
+        {
+          "id": "maya",
+          "style": "flat_cel_hybrid",
+          "pos": [0.48, 0.0, 0.05],
+          "scale": 1.0,
+          "facing": -1,
+          "hair_style": "bob_bangs",
+          "shirt": "#EAB308",
+          "pants": "#4C1D95",
+          "bottom": "skirt",
+          "action": [[0.0, "hands_on_hips"], [1.5, "shocked_spread"]],
+          "expression": [[0.0, "angry"], [1.5, "shocked"]],
+          "look_x": -0.6,
+          "look_y": [[0.0, 0.0], [2.2, 0.6]]
+        }
+      ],
+      "subtitles": [
+        {"preset": "quick_1word", "text": "HE LIED AND INSTANTLY SHRANK!", "start": 0.0, "end": 3.5}
+      ]
+    },
+    {
+      "index": "03",
+      "title": "Second Lie Tiny",
+      "set": "cozy_kitchen",
+      "duration": 4.0,
+      "camera": {
+        "eye": [[0.0, [0.0, 1.28, 3.95]], [4.0, [-0.08, 1.08, 3.55]]],
+        "target": [[0.0, [0.0, 0.78, 0.0]], [4.0, [-0.05, 0.62, 0.05]]],
+        "fov": 45
+      },
+      "actors2d": [
+        {
+          "id": "leo",
+          "style": "flat_cel_hybrid",
+          "pos": [-0.45, 0.0, 0.10],
+          "scale": {"keys": [[0.0, 0.56], [1.0, 0.56], [2.5, 0.28], [4.0, 0.28]], "ease": "ease_in_out"},
+          "facing": 1,
+          "hair_style": "spiky_swept",
+          "shirt": "#E85D4A",
+          "pants": "#1E3A5F",
+          "bottom": "shorts",
+          "action": [[0.0, "guilty_shrug"], [1.2, "shocked_spread"]],
+          "expression": [[0.0, "nervous"], [1.2, "fearful"]],
+          "sweat_drop": true,
+          "look_x": 0.5,
+          "look_y": -0.7
+        },
+        {
+          "id": "maya",
+          "style": "flat_cel_hybrid",
+          "pos": [0.48, 0.0, 0.05],
+          "scale": 1.0,
+          "facing": -1,
+          "hair_style": "bob_bangs",
+          "shirt": "#EAB308",
+          "pants": "#4C1D95",
+          "bottom": "skirt",
+          "action": "point",
+          "expression": "shocked",
+          "look_x": -0.7,
+          "look_y": 0.85
+        }
+      ],
+      "subtitles": [
+        {"preset": "quick_1word", "text": "ANOTHER LIE MADE HIM TINY!", "start": 0.0, "end": 4.0}
+      ]
+    },
+    {
+      "index": "04",
+      "title": "The Truth Restores",
+      "set": "cozy_kitchen",
+      "duration": 3.5,
+      "camera": {
+        "eye": [[0.0, [-0.08, 1.12, 3.65]], [3.5, [0.0, 1.42, 4.30]]],
+        "target": [[0.0, [-0.05, 0.65, 0.05]], [3.5, [0.0, 0.96, 0.0]]],
+        "fov": 45
+      },
+      "actors2d": [
+        {
+          "id": "leo",
+          "style": "flat_cel_hybrid",
+          "pos": [-0.45, 0.0, 0.10],
+          "scale": {"keys": [[0.0, 0.28], [0.6, 0.28], [2.2, 1.0], [3.5, 1.0]], "ease": "overshoot"},
+          "facing": 1,
+          "hair_style": "spiky_swept",
+          "shirt": "#E85D4A",
+          "pants": "#1E3A5F",
+          "bottom": "shorts",
+          "action": [[0.0, "guilty_shrug"], [1.8, "celebrate"]],
+          "expression": [[0.0, "sad"], [1.8, "happy"]],
+          "look_x": 0.4,
+          "look_y": 0.0
+        },
+        {
+          "id": "maya",
+          "style": "flat_cel_hybrid",
+          "pos": [0.48, 0.0, 0.05],
+          "scale": 1.0,
+          "facing": -1,
+          "hair_style": "bob_bangs",
+          "shirt": "#EAB308",
+          "pants": "#4C1D95",
+          "bottom": "skirt",
+          "action": [[0.0, "hands_on_hips"], [1.8, "wave"]],
+          "expression": [[0.0, "neutral"], [1.8, "happy"]],
+          "look_x": -0.5,
+          "look_y": 0.0
+        }
+      ],
+      "subtitles": [
+        {"preset": "quick_1word", "text": "THE TRUTH BROUGHT HIM BACK!", "start": 0.0, "end": 3.5}
+      ]
+    }
+  ]
+}

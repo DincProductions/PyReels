@@ -29,10 +29,12 @@ class TestBackendRegistryV111(unittest.TestCase):
         pyreels_dir = ROOT / "pyreels"
         offenders: list[str] = []
         for p in pyreels_dir.glob("*.py"):
+            if p.name == "compat.py":
+                continue
             text = p.read_text(encoding="utf-8")
-            if "projects.town" in text:
+            if "projects.town" in text or "pyreels.town" in text:
                 offenders.append(p.name)
-        self.assertEqual(offenders, [], f"Direct projects.town imports found in core modules: {offenders}")
+        self.assertEqual(offenders, [], f"Direct town imports found in core modules: {offenders}")
 
 
 if __name__ == "__main__":

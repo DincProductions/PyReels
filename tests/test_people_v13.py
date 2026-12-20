@@ -7,9 +7,9 @@ from pyreels.lipsync import generate_lipsync
 from pyreels.dialogue import drive,speaking,voice_project
 from pyreels.people import PEOPLE,shape
 from pyreels.character import CharacterSpec,build_character,validate_character
-from projects.town.timeline import Project
-from projects.town.face_v8 import Face
-from projects.town.human_detail import locks,textiles
+from pyreels.town.timeline import Project
+from pyreels.town.face_v8 import Face
+from pyreels.town.human_detail import locks,textiles
 
 class PeopleTests(unittest.TestCase):
     def test_budget(self):
@@ -81,7 +81,7 @@ class PeopleTests(unittest.TestCase):
     def test_bones_resize(self):
         class Sink:
             def face(self,*args):pass
-        root=Path(__file__).parents[1]/'projects'/'town'
+        root=Path(__file__).parents[1]/'pyreels'/'town'
         scene=Project(Sink(),root/'people.json')
         def measure(t):
             scene.evaluate(t)

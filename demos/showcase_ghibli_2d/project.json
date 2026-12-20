@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.1",
+  "mode": "2d",
+  "branding": false,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "ghibli_grade": true,
+  "shots": [
+    {
+      "index": "01",
+      "title": "Summer Valley",
+      "set": "none",
+      "duration": 3.0,
+      "background": {
+        "style": "ghibli",
+        "theme": "summer_day",
+        "village": true,
+        "trees": true
+      },
+      "camera2d": {
+        "x": {
+          "keys": [
+            [
+              0.0,
+              0.44
+            ],
+            [
+              3.0,
+              0.56
+            ]
+          ]
+        },
+        "y": 0.5,
+        "zoom": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              3.0,
+              1.06
+            ]
+          ]
+        }
+      },
+      "elements": [
+        {
+          "id": "mei",
+          "type": "rig2d",
+          "style": "blocky_2d",
+          "preset": "noob",
+          "size": 0.28,
+          "x": {
+            "keys": [
+              [
+                0.0,
+                0.34
+              ],
+              [
+                3.0,
+                0.52
+              ]
+            ]
+          },
+          "y": 0.8,
+          "facing": 1,
+          "action": "walk",
+          "expression": "happy",
+          "z": 5
+        }
+      ],
+      "fx2d": [
+        {
+          "type": "sunbeams",
+          "layer": "back",
+          "count": 18
+        },
+        {
+          "type": "leaves",
+          "count": 16,
+          "seed": 11
+        }
+      ],
+      "subtitles": [
+        {
+          "preset": "clean_cinematic",
+          "text": "A quiet summer afternoon in the valley...",
+          "start": 0.0,
+          "end": 3.0,
+          "y": 0.87
+        }
+      ]
+    },
+    {
+      "index": "02",
+      "title": "Golden Hour Sakura",
+      "set": "none",
+      "duration": 3.5,
+      "background": {
+        "style": "ghibli",
+        "theme": "golden_hour",
+        "village": true,
+        "trees": true
+      },
+      "camera2d": {
+        "x": {
+          "keys": [
+            [
+              0.0,
+              0.52
+            ],
+            [
+              3.5,
+              0.48
+            ]
+          ]
+        },
+        "y": 0.5,
+        "zoom": {
+          "keys": [
+            [
+              0.0,
+              1.02
+            ],
+            [
+              3.5,
+              1.1
+            ]
+          ]
+        }
+      },
+      "elements": [
+        {
+          "id": "mei2",
+          "type": "rig2d",
+          "style": "blocky_2d",
+          "preset": "bacon",
+          "size": 0.3,
+          "x": 0.5,
+          "y": 0.8,
+          "facing": 1,
+          "action": "wave",
+          "expression": "excited",
+          "z": 5
+        }
+      ],
+      "fx2d": [
+        {
+          "type": "sunbeams",
+          "layer": "back",
+          "count": 20
+        },
+        {
+          "type": "sakura",
+          "count": 32,
+          "seed": 24
+        }
+      ],
+      "subtitles": [
+        {
+          "preset": "clean_cinematic",
+          "text": "Golden clouds drift softly above the hills.",
+          "start": 0.0,
+          "end": 3.5,
+          "y": 0.87
+        }
+      ]
+    },
+    {
+      "index": "03",
+      "title": "Twilight Fireflies",
+      "set": "none",
+      "duration": 3.5,
+      "background": {
+        "style": "ghibli",
+        "theme": "twilight_sakura",
+        "village": true,
+        "trees": true
+      },
+      "camera2d": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              3.5,
+              1.08
+            ]
+          ]
+        }
+      },
+      "elements": [
+        {
+          "id": "mei3",
+          "type": "rig2d",
+          "style": "blocky_2d",
+          "preset": "noob",
+          "size": 0.29,
+          "x": 0.36,
+          "y": 0.8,
+          "facing": 1,
+          "action": "talk",
+          "expression": "happy",
+          "speaking": true,
+          "z": 5
+        },
+        {
+          "id": "sora",
+          "type": "rig2d",
+          "style": "blocky_2d",
+          "preset": "bacon",
+          "size": 0.29,
+          "x": 0.64,
+          "y": 0.8,
+          "facing": -1,
+          "action": "nod",
+          "expression": "happy",
+          "z": 5
+        }
+      ],
+      "fx2d": [
+        {
+          "type": "sakura",
+          "count": 26,
+          "seed": 33
+        },
+        {
+          "type": "fireflies",
+          "count": 28,
+          "seed": 44
+        }
+      ],
+      "subtitles": [
+        {
+          "preset": "clean_cinematic",
+          "text": "And when twilight arrives, the fireflies awaken.",
+          "start": 0.0,
+          "end": 3.5,
+          "y": 0.87
+        }
+      ]
+    }
+  ]
+}

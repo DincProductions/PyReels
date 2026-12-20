@@ -1,4 +1,4 @@
-"""Step 1 packaging tests: verify pyproject includes projects.town + clean venv outside-repo CLI check."""
+"""Step 1 packaging tests: verify pyproject includes pyreels.town + clean venv outside-repo CLI check."""
 from __future__ import annotations
 
 import os
@@ -15,11 +15,15 @@ class TestPackagingV111(unittest.TestCase):
     def test_pyproject_includes_projects_and_package_data(self):
         data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
         find_inc = data["tool"]["setuptools"]["packages"]["find"]["include"]
-        self.assertTrue(any("projects" in p for p in find_inc), find_inc)
+        self.assertTrue(any("pyreels" in p for p in find_inc), find_inc)
+        self.assertEqual(data["project"]["license"], "MIT")
+        self.assertIn("LICENSE", data["project"]["license-files"])
+        self.assertTrue((ROOT / "LICENSE").is_file())
+        self.assertTrue((ROOT / "THIRD_PARTY.md").is_file())
         pkg_data = data["tool"]["setuptools"]["package-data"]
-        self.assertIn("projects.town", pkg_data)
-        self.assertIn("*.json", pkg_data["projects.town"])
-        self.assertIn("glsl/*.glsl", pkg_data["projects.town"])
+        self.assertIn("pyreels.town", pkg_data)
+        self.assertIn("*.json", pkg_data["pyreels.town"])
+        self.assertIn("glsl/*.glsl", pkg_data["pyreels.town"])
 
     @unittest.skipIf(os.getenv("PYREELS_SKIP_VENV_INSTALL") == "1", "Skipped by env override")
     def test_clean_venv_install_and_outside_repo_cli(self):

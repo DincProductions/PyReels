@@ -11,8 +11,8 @@ from pathlib import Path
 from pyreels.anim_qc import auto_fix_project, run_animation_qc
 
 ROOT = Path(__file__).resolve().parents[1]
-VOICE_MP3 = ROOT / "projects" / "town" / "elevenlabs_vo.mp3"
-PIP_GLB = ROOT / "projects" / "town" / "pip.glb"
+VOICE_MP3 = ROOT / "pyreels" / "town" / "elevenlabs_vo.mp3"
+PIP_GLB = ROOT / "pyreels" / "town" / "pip.glb"
 
 
 def run_cli(*args: str) -> tuple[int, dict]:

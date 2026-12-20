@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Only these paths are allowed to mention the legacy name `pyengine`
 ALLOWED_LEGACY_PATHS = {
-    "pyengine/__init__.py",
-    "pyengine/__main__.py",
+    "pyengine.py",
+    "pyreels/compat.py",
     "pyproject.toml",
     "CHANGELOG.md",
     "docs/AGENT_LOG.md",
@@ -83,9 +83,9 @@ class TestRenameLockV111(unittest.TestCase):
 
     def test_branding_toggle_and_version_badge(self):
         import pyreels
-        from projects.town.director import overlays
+        from pyreels.town.director import overlays
 
-        self.assertEqual(pyreels.__version__, "1.4.0")
+        self.assertEqual(pyreels.__version__, "1.5.1")
         shot = {"title": "DEMO", "index": "01", "set": "studio", "duration": 2.0}
         frame = np.zeros((320, 180, 3), dtype=np.uint8)
 

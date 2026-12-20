@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.1",
+  "mode": "2d",
+  "branding": false,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "shots": [
+    {
+      "index": "01",
+      "title": "Stickman Storytime",
+      "set": "none",
+      "duration": 3.0,
+      "background": {"top": "#F8FAFC", "bottom": "#DBEAFE", "grid": true, "grid_color": [15, 23, 42, 16]},
+      "camera2d": {"x": {"keys": [[0.0, 0.48], [4.0, 0.52]]}, "y": 0.50, "zoom": {"keys": [[0.0, 1.0], [4.0, 1.08]]}},
+      "elements": [
+        {"type": "rect", "x": 0.5, "y": 0.78, "w": 1.3, "h": 0.012, "fill": "#1E293B", "z": 1},
+        {"type": "text", "x": 0.5, "y": 0.13, "text": "PYREELS 1.5", "font_size": 0.082, "fill": "#0F172A", "outline": "#FFFFFF", "z": 10},
+        {"type": "text", "x": 0.5, "y": 0.20, "text": "NATIVE 2D SHORTS ENGINE", "font_size": 0.038, "fill": "#2563EB", "z": 10},
+        {
+          "id": "stick",
+          "type": "rig2d",
+          "style": "stickman",
+          "size": 0.28,
+          "x": {"keys": [[0.0, 0.18], [2.2, 0.42], [4.0, 0.42]], "ease": "ease_out"},
+          "y": 0.775,
+          "facing": 1,
+          "action": [[0.0, "walk"], [2.2, "surprised"], [3.1, "wave"]],
+          "expression": [[0.0, "happy"], [2.2, "surprised"], [3.1, "excited"]],
+          "accessory": "scarf",
+          "accent": "#EF4444",
+          "z": 5
+        },
+        {
+          "type": "circle",
+          "r": 0.055,
+          "x": 0.78,
+          "y": 0.72,
+          "fill": "#F97316",
+          "outline": "#1E293B",
+          "highlight": true,
+          "physics": {"type": "bounce_arc", "start": 0.4, "ground_y": 0.725, "height": 0.28, "period": 0.90, "damping": 0.68, "vx": -0.055},
+          "z": 6
+        },
+        {"type": "speech_bubble", "target_id": "stick", "start": 2.2, "end": 3.9, "text": "2D IK + Physics!", "font_size": 0.036, "z": 12}
+      ]
+    },
+    {
+      "index": "02",
+      "title": "Vector Ranking Bars",
+      "set": "none",
+      "duration": 4.0,
+      "background": {"top": "#0B1120", "bottom": "#1E1B4B", "stars": 42, "grid": true},
+      "camera2d": {"x": 0.5, "y": 0.5, "zoom": {"keys": [[0.0, 0.98], [4.0, 1.05]]}},
+      "elements": [
+        {"type": "text", "x": 0.5, "y": 0.12, "text": "VIRAL SHORTS FORMATS", "font_size": 0.056, "fill": "#38BDF8", "z": 10},
+        {
+          "type": "bar_chart",
+          "x": 0.5,
+          "y": 0.41,
+          "w": 0.84,
+          "h": 0.40,
+          "reveal_duration": 2.6,
+          "max_value": 100,
+          "suffix": "%",
+          "items": [
+            {"label": "#1 2D Explainers", "value": 96, "color": "#FACC15"},
+            {"label": "#2 Stickman Stories", "value": 92, "color": "#38BDF8"},
+            {"label": "#3 Interactive Quizzes", "value": 88, "color": "#34D399"},
+            {"label": "#4 Ranking Charts", "value": 84, "color": "#A78BFA"}
+          ],
+          "z": 6
+        },
+        {
+          "id": "explainer",
+          "type": "rig2d",
+          "style": "flat_vector",
+          "size": 0.24,
+          "x": 0.5,
+          "y": 0.87,
+          "shirt": "#38BDF8",
+          "accessory": "glasses",
+          "action": [[0.0, "talk"], [2.6, "point"]],
+          "expression": "excited",
+          "speaking": true,
+          "z": 8
+        }
+      ],
+      "fx2d": [{"type": "orbs", "layer": "back", "count": 18, "color": [56, 189, 248, 42]}]
+    },
+    {
+      "index": "03",
+      "title": "Quiz Countdown",
+      "set": "none",
+      "duration": 4.0,
+      "background": {"top": "#1E1B4B", "bottom": "#312E81", "grid": true},
+      "elements": [
+        {"type": "text", "x": 0.5, "y": 0.12, "text": "QUICK QUIZ!", "font_size": 0.072, "fill": "#FACC15", "z": 10},
+        {"type": "text", "x": 0.5, "y": 0.20, "text": "Does 2D mode need a GPU?", "font_size": 0.044, "fill": "#FFFFFF", "z": 10},
+        {
+          "type": "progress_bar",
+          "x": 0.5,
+          "y": 0.28,
+          "progress": {"keys": [[0.0, 1.0], [3.8, 0.0]], "ease": "linear"},
+          "fill": "#F43F5E",
+          "label": "COUNTDOWN",
+          "z": 9
+        },
+        {"type": "rounded_rect", "x": 0.5, "y": 0.40, "w": 0.78, "h": 0.085, "fill": "#1E293B", "outline": "#38BDF8", "z": 4},
+        {"type": "text", "x": 0.5, "y": 0.40, "text": "A) Yes, RTX 4090 only", "font_size": 0.040, "fill": "#F8FAFC", "z": 5},
+        {"type": "rounded_rect", "x": 0.5, "y": 0.52, "w": 0.78, "h": 0.085, "fill": "#10B981", "outline": "#FFFFFF", "z": 4},
+        {"type": "text", "x": 0.5, "y": 0.52, "text": "B) NO! 100% CPU Vector!", "font_size": 0.042, "fill": "#FFFFFF", "z": 5},
+        {"id": "chibi", "type": "rig2d", "style": "chibi", "size": 0.22, "x": 0.5, "y": 0.87, "shirt": "#EC4899", "action": [[0.0, "think"], [2.5, "celebrate"]], "expression": [[0.0, "thinking"], [2.5, "excited"]], "z": 7}
+      ],
+      "fx2d": [{"type": "speed_lines", "count": 26, "start": 2.0, "end": 4.0, "color": [250, 204, 21, 95]}]
+    },
+    {
+      "index": "04",
+      "title": "PyReels 1.5 & 2.0 Finale",
+      "set": "none",
+      "duration": 3.0,
+      "background": {"top": "#064E3B", "bottom": "#0F172A", "stars": 30},
+      "camera2d": {"x": 0.5, "y": 0.5, "zoom": {"keys": [[0.0, 0.96], [1.0, 1.08], [3.0, 1.04]]}},
+      "elements": [
+        {"type": "text", "x": 0.5, "y": 0.16, "text": "2D + 3D READY", "font_size": 0.074, "fill": "#34D399", "outline": "#022C22", "z": 10},
+        {"type": "text", "x": 0.5, "y": 0.24, "text": "pip install pyreels", "font_size": 0.044, "fill": "#F8FAFC", "z": 10},
+        {"id": "b1", "type": "rig2d", "style": "cartoon_blob", "size": 0.25, "x": 0.34, "y": 0.82, "facing": 1, "shirt": "#38BDF8", "action": "celebrate", "expression": "laughing", "accessory": "headphones", "z": 6},
+        {"id": "b2", "type": "rig2d", "style": "flat_vector", "size": 0.25, "x": 0.68, "y": 0.82, "facing": -1, "shirt": "#F59E0B", "action": "dance", "expression": "excited", "accessory": "crown", "z": 6},
+        {"type": "speech_bubble", "target_id": "b2", "text": "v2.0 3D Lib Live!", "font_size": 0.034, "z": 12}
+      ],
+      "fx2d": [
+        {"type": "burst", "layer": "back", "x": 0.5, "y": 0.58, "radius": 0.34, "color": [52, 211, 153, 85]},
+        {"type": "confetti", "count": 70, "seed": 15}
+      ]
+    }
+  ]
+}
