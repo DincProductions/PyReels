@@ -1,146 +1,119 @@
-<p align="center"><img src="https://raw.githubusercontent.com/DincProductions/PyReels/refs/heads/main/docs/media/pyreels.png" width="294" alt="PyReels"></p>
+<p align="center"><img src="docs/media/pyreels.png" width="294" alt="PyReels"></p>
 
-<h1 align="center">PyReels</h1>
-<p align="center"><strong>Direct short animated films with Python and JSON.</strong><br>
-1.4 Lite &nbsp; · &nbsp; Python 3.11+ &nbsp; · &nbsp; Local rendering &nbsp; · &nbsp; MP4</p>
+# PyReels 1.5.1
 
-<p align="center"><a href="#quickstart">Quickstart</a> · <a href="#ai-agents">AI agents</a> · <a href="#voice">Voice</a> · <a href="README.tr.md">Türkçe</a></p>
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![AI-Operable](https://img.shields.io/badge/AI--Operable-llms.txt%20%7C%20JSON%20CLI-56ebce.svg)](llms.txt)
 
-![Four animated PyReels portraits showing gaze, speech, facial hair and a turning character with a ponytail](docs/media/portraits.gif)
+**PyReels** is a local, zero-server, AI-operable **2D & 3D video production engine** built in Python for vertical YouTube Shorts (`1080×1920`, `30 FPS`, up to `300s`).
 
-*Four shots from the [12-second portrait demo](projects/town/portrait14.json), shown side by side. The full sequence includes six shots.*
-
-## Why PyReels?
-
-A director asks for one change. “Let her glance away, then smile half a second later.” In PyReels, you can move the smile from `1.44` to `1.94` seconds in a text file. The actor, dialogue and camera settings stay in place. A teammate can review the timing change in Git before anyone renders the final cut.
-
-PyReels combines stylized 3D characters, 2D graphics and audio in a local Python workflow. Use the desktop Studio to explore a scene, edit JSON directly, or let a coding agent operate the command line. The same project file travels between all three.
-
-| Production need | What PyReels adds | Trade-off |
-| --- | --- | --- |
-| A recurring cast | Reuse age, build, clothing and facial settings across episodes. | Built-in characters have a stylized look. Imported rigs need their own facial controls. |
-| Dialogue in several languages | Generate mouth animation from each local voice track. | Audio analysis estimates mouth shapes. Check timing on close-ups, especially with music or overlapping voices. |
-| Frequent revisions | Review a contact sheet, render a draft and resume interrupted exports from cache. | Local 3D rendering needs a working OpenGL context. Higher resolutions take longer. |
-| Automated production | Query supported actions and validate generated JSON before rendering. | A valid scene can still have poor framing or awkward motion. Review the preview. |
-
-**Best fit** for recurring vertical series, educational clips and animated storyboards. Projects support up to **300 seconds**. We recommend **60 seconds or less** for quick revisions. For realistic cloth collisions, detailed hair simulation or photorealistic faces, plan for a dedicated 3D workflow.
-
-## Quickstart
-
-Install the published package from PyPI (Python 3.11 or newer):
-
-```bash
-pip install pyreels
-```
-
-For the repository demo:
-
-Use Git and Python 3.11 or newer. Python 3.12 is a good starting point. Run these commands from a terminal with access to a graphics driver. No hosted AI service or paid API key is required for the demo.
-
-```bash
-git clone https://github.com/DincProductions/PyReels.git
-cd PyReels
-python -m venv .venv
-```
-
-Activate the environment and install the checked-out version using the commands for your platform.
-
-**Windows PowerShell**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-python -m pip install .
-```
-
-**macOS / Linux**
-
-```bash
-source .venv/bin/activate
-python -m pip install .
-```
-
-### Render the first six shots
-
-Stay in the repository root. Check that `ready.render_3d` is true in the doctor report before continuing.
-
-```bash
-python -m pyreels doctor --json
-python -m pyreels validate projects/town/portrait14.json --json
-python -m pyreels preview projects/town/portrait14.json -o preview_out --width 270 --fps 12 --no-clip --json
-```
-
-Open the generated preview locally at `preview_out/preview.html`. The `--no-clip` option skips video encoding. To inspect motion, export a small MP4.
-
-```bash
-python -m pyreels render projects/town/portrait14.json --width 270 --height 480 --fps 12 -o demo.mp4 --json
-```
-
-Expect **demo.mp4** with 12 seconds of animation at 12 fps, or 144 frames. For a higher-resolution export, use `--width 1080 --height 1920 --fps 30` and a new output filename.
-
-Prefer a window? Run `python -m projects.town.studio` and select **Karakter → Yüz ve saç demosu** in the Turkish interface.
-
-## Direct a performance
-
-![The same actor glances sideways, refocuses, blinks and smiles](docs/media/gaze.jpg)
-
-*Opening shot at 0.00, 0.47, 0.83 and 1.73 seconds.*
-
-Here are the relevant fields from the [first actor](projects/town/portrait14.json). Keyframe times are measured in seconds from the start of the shot.
-
-```json
-{
-  "id": "lead",
-  "character": { "preset": "woman", "build": "slim", "age": 29 },
-  "action": "idle",
-  "blinks": [0.83],
-  "look": [[0, [-0.75, 0.25]], [0.45, [0.55, -0.31]], [1.2, [0, 0]]],
-  "mood": [[0, "neutral"], [0.6, "focus"], [1.44, "happy"]]
-}
-```
-
-To try the timing change, duplicate `portrait14.json` **in the same directory** so its relative audio paths still work. Change the first actor’s final mood key to `[1.94, "happy"]`. Validate and render the copy with a different output name. Compare the last half-second of shot one.
-
-## AI agents
-
-A coding agent with Git, a shell and Python can clone this public repository and operate PyReels through files. A text-only assistant can draft the JSON for you to run locally. Rendering also requires a compatible graphics environment.
-
-**Copy this task into your agent**
-
-```text
-Clone https://github.com/DincProductions/PyReels.git into a new workspace.
-Read README.md and AGENTS.md. Install the checkout in a virtual environment.
-Run python -m pyreels doctor --json. If 3D is unavailable, report the blocker.
-Inspect capabilities and schema with --json before choosing actions.
-Copy projects/town/portrait14.json to projects/town/my_take.json.
-In shot one only, delay the happy key from 1.44 to 1.94 seconds.
-Validate my_take.json and fix any validation errors in the copy.
-Render the copy at 270x480 and 12 fps to my_take.mp4.
-Return the changed JSON path, the MP4 path and the final render status.
-Keep the original intact. Do not publish or upload anything.
-```
-
-Discover the commands and fields supported by the installed version.
-
-```bash
-python -m pyreels capabilities --json
-python -m pyreels schema --json
-```
-
-Check `valid` after validation. A render can return `ok: true` while its status is still `in_progress`. If paused, rerun the same render command with the same cache. Confirm `status: "complete"` and verify the MP4 exists before reporting success. See [AGENTS.md](AGENTS.md) for the wider workflow.
-
-## Voice
-
-Export a clean MP3 or WAV from ElevenLabs or another voice tool. Place it in the repository root as `speech.mp3` or substitute its actual path. PyReels analyzes the local recording and creates a speaking character project.
-
-```bash
-python -m pyreels lipsync project speech.mp3 --model woman -o film/project.json --json
-python -m pyreels validate film/project.json --json
-python -m pyreels render film/project.json --width 720 --height 1280 --fps 30 -o film.mp4 --json
-```
-
-Choose a preset with `--model` from `woman`, `man`, `girl`, `boy`, `teen`, `baby`, `elder_woman` or `elder_man`. Use a separate dialogue track for the clearest mouth movement.
+Give PyReels to any AI agent (ChatGPT, Claude, Gemini, Cursor, Antigravity), choose **built-in 3D characters, custom glTF models, or pure 2D characters**, attach your **ElevenLabs (or any WAV/MP3/OGG) voiceover**, and render broadcast-ready MP4 videos straight from JSON + CLI.
 
 ---
 
-[DincProductions](https://github.com/DincProductions) · [GitHub](https://github.com/DincProductions/PyReels) · [Issues](https://github.com/DincProductions/PyReels/issues)
+## Key Features in 1.5.1
 
+### 1. Native 2D Animation & Viral Shorts Engine (`mode: "2d"` — Zero GPU)
+- **100% CPU Vector Pipeline:** 2× supersampled anti-aliased rendering with virtual 2D camera (`x`, `y`, `zoom`, `shake`, `follow`, multi-layer `parallax`), 17 vector primitives (`bar_chart`, `progress_bar`, `speech_bubble`, `counter_card`, `split_panel`, `rig2d`, etc.), 8 easing curves, 2D physics (`bounce_arc`, `orbit_2d`, `float_bob`), and 12 deterministic particle/FX types (`confetti`, `sparks`, `speed_lines`, `burst`, `rain`, `snow`, `orbs`, `sakura`, `fireflies`, `sunbeams`, `steam`, `leaves`).
+- **Frame-by-Frame Pure Flat 2D Characters (`pyreels/cel2d.py`):** Classic stepped 2D cartoon cels (no bent 3D IK joints) with built-in blocky presets (`noob`, `bacon`, `acorn`, `guest`) plus 8 selectable 2D styles (`blocky_2d`, `flat_cel_hybrid`, `stickman`, `neon_stickman`, `cartoon_blob`, `flat_vector`, `chibi`, `anime_ghibli`).
+- **Painterly Anime 2D Scenery (`pyreels/anime2d.py`):** 4 atmospheric themes (`summer_day`, `golden_hour`, `twilight_sakura`, `starry_night`), drifting cumulus clouds, village cottages, swaying foliage, and warm film bloom grade.
+- **7 Instant Shorts Templates (`pyreels template`):** `stickman_story`, `explainer_facts`, `quiz_countdown`, `ranking_bars`, `dialogue_sketch`, `kinetic_quote`, `ghibli_anime`.
+
+### 2. Browser-Grade 2D Subtitles (`pyreels/subtitles.py`)
+- Works in **both 2D and 3D** projects via `"subtitles"`.
+- **7 Presets:** `hormozi_pop`, `quick_1word` (1–2 words flashed per beat), `clean_cinematic`, `neon_pill`, `explainer_box`, `comic_burst`, `minimal_glow`.
+- 2×/3× supersampled typography, Gaussian drop shadows, thick outlines, balanced multi-line wrapping, active-word spring pop, and optional local headless Chrome/Edge HTML+CSS rendering (`"backend": "chromium"`).
+
+### 3. 3D Voxel-Blocky Characters, 56 Joint Actions & 13-Viseme Lip Sync (`pyreels/voxel_char3d.py`)
+- **8 Built-in 3D Voxel Presets (`voxel_actors`):** `hero_hoodie`, `king_royal`, `guard_cap`, `student_jacket`, `knight_armor`, `villager`, `elder_glasses`, `tall_creature`.
+- **56 Articulated 3D Joint Animations** across 5 categories (`locomotion`, `celebration_summon`, `social_dialogue`, `emotional_acting`, `combat_action`).
+- **256×256 Dynamic Decal Faces & Outfits:** Hoodie drawstrings/pockets, stitched zip-jackets, royal coats, stitched denim pants, 11 expressions (`worried`, `smug`, `angry`, `shocked`, etc.), `sweat_drop`, `tear_drop`, `glasses`, `scarf`, and **13-viseme automatic lip sync** from local WAV/MP3/OGG voiceovers.
+
+### 4. 2D-over-3D Flat Cel Hybrid (`pyreels/hybrid25d.py`, `pyreels/flat_cel_hybrid.py`)
+- Composite 100% flat 2D illustrated cel characters (`actors2d`) directly onto shaded ModernGL 3D rooms and props using exact 3D camera-to-2D floor projection — characters scale cleanly while staying strictly locked to the 3D floor plane with contact shadows.
+
+### 5. Procedural 3D Asset Library, PBR Materials & Environment Kits (`pyreels/modeling3d.py`, `pyreels/materials_v2.py`)
+- **14 Built-in Procedural 3D Assets** (`crate`/`prop_crate`, `barrel`, `chair`, `table`, `streetlamp`, `tree_stylized`, `car_stylized`, `building_modular`, `monitor_desk`, `bookshelf`, plus 4 character archetypes) built with `lathe`, `extrude_polygon`, `tube_along_path`, and `terrain_grid`.
+- **6 Procedural NumPy PBR Materials:** `wood`, `concrete`, `brick`, `fabric_hoodie`, `brushed_metal`, `grass` — usable directly in JSON via `"assets": [{"asset3d": "prop_crate", "material": "brick"}]`.
+- **4 Modular 3D Environment Kits:** `street_block`, `cozy_room`, `park_clearing`, `studio_stage`.
+
+### 6. Full 3D Cinema & AI-Operable CLI
+- **105+ Parametric 3D Actions**, 26-bone FK/IK/FABRIK rigging, glTF 2.0 & BVH support, procedural human portraits (`1.4.0`), and resumable chunked FFmpeg rendering (`manifest.json` + frame cache).
+- **Token-Optimized AI Onboarding:** Shipped with [`llms.txt`](llms.txt) (~700 tokens) and [`AGENTS.md`](AGENTS.md) so AI agents operate PyReels via `--json` CLI without reading source code.
+
+---
+
+## Installation
+
+Python **3.11+** is required.
+
+PyPI currently provides 1.4.0. To install 1.5.1, use a source checkout and `pip install .`.
+
+```bash
+pip install pyreels
+# Or from source:
+pip install .
+```
+
+Verify your environment (OpenGL GPU/Mesa, FFmpeg, fonts):
+
+```bash
+pyreels doctor --json
+```
+
+---
+
+## Quick Start
+
+### A. 2D Viral Short in 3 Commands (Zero GPU)
+```bash
+pyreels template create ranking_bars -o short.json --title "TOP 5 FACTS" --json
+pyreels preview short.json -o preview_out --json
+pyreels render short.json -o short_1080p.mp4 --width 1080 --height 1920 --fps 30 --json
+```
+
+### B. 3D Voxel Short with Voiceover & Lip Sync
+```bash
+pyreels validate demos/voxel_3d_showcase_v151/project.json --json
+pyreels preview demos/voxel_3d_showcase_v151/project.json -o preview_3d --no-clip --json
+pyreels render demos/voxel_3d_showcase_v151/project.json -o voxel_1080p.mp4 --width 1080 --height 1920 --fps 30 --json
+```
+
+### C. Explore Capabilities & Built-in Libraries
+```bash
+pyreels capabilities --json
+pyreels template list --json
+pyreels assets3d list --json
+pyreels schema --json
+```
+
+---
+
+## Ideal AI Agent Workflow (See [`llms.txt`](llms.txt))
+
+1. Give your AI agent `llms.txt` (or the PyReels folder).
+2. Tell the AI whether to use **PyReels' built-in 3D characters** (`voxel_actors` / `actors`), **custom glTF models** (`assets[].src`), or **2D characters** (`mode: "2d"` / `actors2d`).
+3. Drop your **ElevenLabs (or any local WAV/MP3/OGG)** voiceover into the project folder (`"voice": "vo.mp3"`).
+4. Let the AI run `validate` → `preview` (inspect `contact_sheet.png`) → `lint` → `render`.
+
+---
+
+## Running Tests
+
+```bash
+# Linux headless (software Mesa):
+LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless python -m unittest discover -v
+
+# Windows PowerShell:
+python -m unittest discover -v
+```
+
+---
+
+## Documentation & Licensing
+- **AI Quick-Start (Token-Optimized):** [`llms.txt`](llms.txt)
+- **Full Agent Playbook:** [`AGENTS.md`](AGENTS.md)
+- **Roadmap (1.5 → 2.0):** [`ROADMAP_1_5_TO_2_0.md`](ROADMAP_1_5_TO_2_0.md)
+- **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
+- **License:** MIT ([`LICENSE`](LICENSE)) — see [`THIRD_PARTY.md`](THIRD_PARTY.md) for bundled font, fixture, and dependency licenses.

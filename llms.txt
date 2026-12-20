@@ -1,0 +1,72 @@
+# PyReels 1.5.1 — LLM Quick-Start (Token-Optimized)
+
+> Local CLI + JSON video engine (Python, ModernGL 3D, 2D CPU vector, FFmpeg). Zero servers, zero cloud APIs. Default output: 1080x1920 (9:16) 30 FPS MP4.
+
+## 1. Ideal 4-Step User + AI Workflow
+1. **Check & discover** (do NOT read source code):
+   ```bash
+   pyreels doctor --json
+   pyreels capabilities --json
+   ```
+2. **Choose character source** (ask the user or follow their prompt):
+   - **Built-in 3D Voxel-Blocky Characters (`voxel_actors`)**: Fastest for viral blocky 3D Shorts. 8 presets (`hero_hoodie`, `king_royal`, `guard_cap`, `student_jacket`, `knight_armor`, `villager`, `elder_glasses`, `tall_creature`), 56 joint actions, 11 expressions, 13-viseme lip sync, `sweat_drop`, `tear_drop`, `glasses`, `scarf`.
+   - **Built-in 3D Parametric Characters (`actors`)**: Full 3D rig (105+ actions, portrait detail, cloth/hair dynamics).
+   - **Custom 3D Models (`assets`)**: Import local `.glb`/`.gltf` (`{"src": "model.glb", "pos": [0,0,0]}`) OR built-in procedural 3D props (`{"asset3d": "prop_crate", "material": "brick"}`) + kits (`street_block`, `cozy_room`, `park_clearing`, `studio_stage`).
+   - **2D / Hybrid Characters**: Pure flat 2D stepped blocky (`mode: "2d"`, `style: "blocky_2d"`, presets `noob|bacon|acorn|guest`) OR 2D flat cel over real 3D rooms (`mode: "3d"` + `actors2d` with `style: "flat_cel_hybrid"`).
+3. **Attach Voiceover (ElevenLabs / any local WAV, MP3, OGG)**:
+   - Put `"voice": "vo.mp3"` (or `"audio": "vo.wav"`) as a **relative path** inside the project folder.
+   - Add `"transcript": "..."` + `"lip_sync": true` for automatic 13-viseme lip sync on 3D `actors` and `voxel_actors` (`"speaking": true`).
+   - Add `"subtitles": [{"preset": "hormozi_pop", "text": "...", "start": 0, "end": 3}]` (presets: `hormozi_pop`, `quick_1word`, `clean_cinematic`, `neon_pill`, `explainer_box`, `comic_burst`, `minimal_glow`).
+4. **Validate → Preview → Lint → Render**:
+   ```bash
+   pyreels validate project.json --json
+   pyreels preview project.json -o prev --no-clip --json
+   pyreels lint project.json --json
+   pyreels render project.json -o final.mp4 --width 1080 --height 1920 --fps 30 --json
+   ```
+   - Inspect `prev/contact_sheet.png` before final render.
+   - `render` is chunked & resumable (`--max-seconds 240`). Re-run same command if `status == "in_progress"`.
+
+## 2. Fast 2D Shorts Scaffolding (Zero GPU)
+```bash
+pyreels template list --json
+pyreels template create ranking_bars -o project.json --title "TOP 5" --json
+```
+Templates: `stickman_story`, `explainer_facts`, `quiz_countdown`, `ranking_bars`, `dialogue_sketch`, `kinetic_quote`, `ghibli_anime`.
+
+## 3. Minimal 3D + Voiceover + Subtitles Example (`project.json`)
+```json
+{
+  "schema_version": "1.1",
+  "mode": "3d",
+  "branding": false,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "voice": "voice.mp3",
+  "transcript": "Everyone summoned a legend!",
+  "shots": [
+    {
+      "title": "HOOK",
+      "set": "studio",
+      "duration": 3.0,
+      "camera": {"eye": [0, 1.45, 3.3], "target": [0, 1.05, 0], "fov": 44},
+      "voxel_actors": [
+        {"id": "hero", "preset": "hero_hoodie", "pos": [0, 0, 0.2], "action": "arms_raise_summon", "expression": "excited", "speaking": true}
+      ],
+      "assets": [
+        {"asset3d": "prop_crate", "material": "brick", "pos": [-1.2, 0, -0.3]}
+      ],
+      "subtitles": [
+        {"preset": "hormozi_pop", "text": "EVERYONE SUMMONED A LEGEND!", "start": 0.0, "end": 3.0}
+      ]
+    }
+  ]
+}
+```
+
+## 4. Hard Rules
+- Relative paths only (no URLs, no `..`, no absolute paths).
+- Always pass `--json`. Exit codes: `0=OK, 2=Validation, 3=IO, 4=Env, 5=Lint, 6=Render`.
+- Shorts rules: 9:16, `<= 300s` (recommended `<= 60s`), first shot hook `<= 3.5s`.
+- Full playbook: `AGENTS.md` | License: `MIT` (`LICENSE`, `THIRD_PARTY.md`).
