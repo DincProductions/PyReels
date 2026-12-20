@@ -49,8 +49,9 @@ class Graph:
             sid=add(s,str(i),s.get('title',f'Shot {i+1}'))
             add(s['camera'],sid+'/camera','camera',sid)
             for role in ('actors','assets'):
-                for item in s.get(role,[]):
-                    add(item,sid+'/'+role+'/'+item['id'],item['id'],sid)
+                for j,item in enumerate(s.get(role,[])):
+                    iid=item.setdefault('id',f'{role}_{j}')
+                    add(item,sid+'/'+role+'/'+iid,iid,sid)
         masks=[graph.mask(uid) for uid in graph.nodes]
         if len(set(masks))!=len(masks):raise ValueError('Mask ID collision. Assign a different UUID.')
         return graph

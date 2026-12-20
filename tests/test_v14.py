@@ -1,11 +1,11 @@
 import unittest
 from dataclasses import replace
 import numpy as np
-from projects.town.face_v8 import Face,paint
-from projects.town.portrait14 import beard,lids,lens,facial_field
-from projects.town.dynamics14 import hair_motion,garment,bend
-from projects.town.shapes_v8 import meshes
-from projects.town.human_detail import locks
+from pyreels.town.face_v8 import Face,paint
+from pyreels.town.portrait14 import beard,lids,lens,facial_field
+from pyreels.town.dynamics14 import hair_motion,garment,bend
+from pyreels.town.shapes_v8 import meshes
+from pyreels.town.human_detail import locks
 from pyreels.character import build_character,CharacterSpec,validate_character
 
 class PortraitTests(unittest.TestCase):

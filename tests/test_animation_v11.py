@@ -14,7 +14,7 @@ from pyreels.physics import XPBD, XPBDCache
 from pyreels.skeleton import GenericSkeleton
 
 ROOT = Path(__file__).resolve().parents[1]
-PIP_GLB = ROOT / "projects" / "town" / "pip.glb"
+PIP_GLB = ROOT / "pyreels" / "town" / "pip.glb"
 
 
 class TestAnimationV11(unittest.TestCase):

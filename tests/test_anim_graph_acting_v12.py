@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from projects.town.performance import ACTIONS as BASE_ACTIONS
+from pyreels.town.performance import ACTIONS as BASE_ACTIONS
 from pyreels.acting import PERSONALITY_PROFILES, ProceduralActor
 from pyreels.actions_v12 import V12_ACTION_CATALOG, evaluate_v12_action
 from pyreels.anim_graph import AnimationGraph, AnimationLayer, BlendTree1D, BlendTree2D, ease

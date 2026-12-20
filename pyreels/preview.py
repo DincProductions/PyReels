@@ -75,7 +75,7 @@ def _build_preview_html(
 </style>
 </head>
 <body>
-  <h1>PyReels 1.1 Preview — {html.escape(project_name)}</h1>
+  <h1>PyReels 1.5 Preview — {html.escape(project_name)}</h1>
   <div class="meta">Total duration: {total_dur:.2f}s &bull; Shots: {len(shots)} &bull; Serverless standalone preview</div>
   <div class="grid">
     <div>{video_block}</div>
@@ -119,7 +119,7 @@ def generate_preview(
     proj_h = int(raw.get("height", 1920))
     height = max(16, int(round(width * proj_h / float(proj_w))) // 2 * 2)
 
-    is_2d = raw.get("mode") == "motion_graphics" or all(s.get("set") == "none" for s in shots)
+    is_2d = raw.get("mode") in ("2d", "motion_graphics") or all(s.get("set") == "none" for s in shots)
     engine = None if is_2d else backend.create_engine(width, height)
     proj = None if is_2d else backend.load_project(engine, Path(project_path))
 

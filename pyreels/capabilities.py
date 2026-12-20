@@ -164,5 +164,57 @@ def get_capabilities() -> dict[str, Any]:
         "post_effects": POST_EFFECT_CATALOG,
         "layers_2d": LAYER2D_CATALOG,
         "story_templates": STORY_TEMPLATES,
-        "modes": ["3d", "motion_graphics"],
+        "modes": ["3d", "motion_graphics", "2d"],
+        "engine_2d": _load_engine2d_caps(),
+        "assets_3d": _load_assets3d_caps(),
+    }
+
+
+def _load_engine2d_caps() -> dict[str, Any]:
+    from .engine2d import EASE2D_MODES, PARTICLE2D_TYPES, PRIMITIVE2D_TYPES
+    from .rig2d import (
+        RIG2D_ACCESSORIES,
+        RIG2D_ACTIONS,
+        RIG2D_EXPRESSIONS,
+        RIG2D_HAIR_STYLES,
+        RIG2D_STYLES,
+        RIG2D_VISEMES,
+    )
+    from .anime2d import ANIME_FX_TYPES, GHIBLI_THEMES
+    from .shorts_templates import list_shorts_templates
+    from .subtitles import SUBTITLE_PRESETS
+
+    return {
+        "primitives": list(PRIMITIVE2D_TYPES),
+        "particles_fx": list(PARTICLE2D_TYPES),
+        "anime_fx": list(ANIME_FX_TYPES),
+        "ghibli_themes": list(GHIBLI_THEMES.keys()),
+        "easing_modes": list(EASE2D_MODES),
+        "rig2d_styles": list(RIG2D_STYLES),
+        "rig2d_hair_styles": list(RIG2D_HAIR_STYLES),
+        "rig2d_actions": list(RIG2D_ACTIONS),
+        "rig2d_expressions": list(RIG2D_EXPRESSIONS),
+        "rig2d_visemes": list(RIG2D_VISEMES),
+        "rig2d_accessories": list(RIG2D_ACCESSORIES),
+        "subtitle_presets": list(SUBTITLE_PRESETS.keys()),
+        "shorts_templates": [t["name"] for t in list_shorts_templates()],
+    }
+
+
+def _load_assets3d_caps() -> dict[str, Any]:
+    from .materials_v2 import PBR_MATERIAL_KINDS
+    from .modeling3d import ENVIRONMENT_KITS_3D, list_3d_assets
+    from .voxel_char3d import VOXEL_ACTION_CATEGORIES, VOXEL_ACTIONS, VOXEL_EXPRESSIONS, VOXEL_PRESETS, VOXEL_VISEMES
+
+    return {
+        "assets": list_3d_assets(),
+        "environment_kits": dict(ENVIRONMENT_KITS_3D),
+        "pbr_materials": list(PBR_MATERIAL_KINDS),
+        "voxel_3d": {
+            "presets": list(VOXEL_PRESETS.keys()),
+            "action_count": len(VOXEL_ACTIONS),
+            "action_categories": {k: list(v) for k, v in VOXEL_ACTION_CATEGORIES.items()},
+            "expressions": list(VOXEL_EXPRESSIONS),
+            "visemes": list(VOXEL_VISEMES),
+        },
     }

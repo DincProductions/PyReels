@@ -12,7 +12,7 @@ if str(ROOT) not in sys.path:
 
 import numpy as np
 
-from projects.town.layers import pose_at
+from pyreels.town.layers import pose_at
 from pyreels.backends import get_backend
 from pyreels.perf import QUALITY_PRESETS, PoseCache, frustum_cull_sphere
 from pyreels.render import look_at, perspective

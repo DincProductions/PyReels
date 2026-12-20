@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import json
 import cv2
 from pyreels.nle import export,waveform
-from projects.town.director import ROOT
+from pyreels.town.director import ROOT
 
 DEMO_DIR = (ROOT / "../../assets-demo").resolve()
 HAS_DEMO_MEDIA = all((DEMO_DIR / f).is_file() for f in ("demo.mp4", "proxy.mp4", "motion_score.wav"))

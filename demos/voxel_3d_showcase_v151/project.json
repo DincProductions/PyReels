@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.1",
+  "mode": "3d",
+  "branding": false,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "custom_sets": {
+    "throne_dark": {
+      "lighting": {
+        "sky_zenith": [0.06, 0.03, 0.03],
+        "sky_horizon": [0.12, 0.05, 0.04],
+        "sun_dir": [-0.45, 0.72, 0.52],
+        "sun_col": [1.0, 0.76, 0.45],
+        "sun_strength": 1.35,
+        "ambient": 0.24,
+        "exposure": 1.05,
+        "fog_density": 0.015,
+        "pt_pos": [[-1.6, 2.5, 1.4], [1.8, 2.2, 1.2]],
+        "pt_col": [[2.6, 1.65, 0.75], [0.9, 1.0, 1.4]]
+      },
+      "primitives": [
+        {"type": "box", "pos": [0.0, -0.05, 0.0], "size": [10.0, 0.10, 10.0], "color": [0.22, 0.20, 0.22], "roughness": 0.45},
+        {"type": "box", "pos": [0.0, 2.5, -3.2], "size": [10.0, 5.2, 0.2], "color": [0.14, 0.08, 0.08], "roughness": 0.85}
+      ]
+    },
+    "castle_courtyard": {
+      "lighting": {
+        "sky_zenith": [0.58, 0.78, 0.96],
+        "sky_horizon": [0.96, 0.90, 0.78],
+        "sun_dir": [0.55, 0.72, 0.42],
+        "sun_col": [1.0, 0.95, 0.84],
+        "sun_strength": 1.45,
+        "ambient": 0.48,
+        "exposure": 1.02,
+        "fog_density": 0.006,
+        "pt_pos": [[0.0, 3.0, 2.0]],
+        "pt_col": [[1.2, 1.15, 1.05]]
+      },
+      "primitives": [
+        {"type": "box", "pos": [0.0, -0.05, 0.0], "size": [12.0, 0.10, 12.0], "color": [0.84, 0.81, 0.76], "roughness": 0.65},
+        {"type": "box", "pos": [0.0, 2.4, -3.4], "size": [12.0, 5.0, 0.2], "color": [0.76, 0.73, 0.68], "roughness": 0.78},
+        {"type": "box", "pos": [-2.2, 2.4, -3.2], "size": [0.55, 5.0, 0.45], "color": [0.56, 0.34, 0.18], "roughness": 0.62},
+        {"type": "box", "pos": [2.2, 2.4, -3.2], "size": [0.55, 5.0, 0.45], "color": [0.56, 0.34, 0.18], "roughness": 0.62}
+      ]
+    }
+  },
+  "shots": [
+    {
+      "index": "01",
+      "title": "King & Guard Command",
+      "set": "throne_dark",
+      "duration": 3.0,
+      "camera": {"eye": [0.15, 1.35, 3.35], "target": [0.0, 1.05, 0.0], "fov": 42},
+      "voxel_actors": [
+        {"id": "king", "preset": "king_royal", "pos": [-0.45, 0.0, 0.15], "yaw": 12, "action": "command_order", "expression": "stern", "speaking": true},
+        {"id": "guard", "preset": "guard_cap", "pos": [0.55, 0.0, -0.10], "yaw": -10, "action": "guard_stance", "expression": "angry"}
+      ],
+      "subtitles": [{"preset": "hormozi_pop", "text": "TAKE HIM AWAY NOW!", "start": 0.0, "end": 3.0, "y": 0.78}]
+    },
+    {
+      "index": "02",
+      "title": "Hero Hoodie Courtyard",
+      "set": "castle_courtyard",
+      "duration": 3.0,
+      "camera": {"eye": [0.0, 1.55, 3.65], "target": [0.0, 1.02, 0.0], "fov": 44},
+      "voxel_actors": [
+        {"id": "hero", "preset": "hero_hoodie", "pos": [0.0, 0.0, 0.45], "yaw": 4, "action": "walk_proud", "expression": "happy", "speaking": true},
+        {"id": "king2", "preset": "king_royal", "pos": [0.18, 0.0, -1.05], "yaw": -4, "action": "idle", "expression": "smug"}
+      ],
+      "subtitles": [{"preset": "hormozi_pop", "text": "EVERYONE SUMMONED A LEGEND!", "start": 0.0, "end": 3.0, "y": 0.80}]
+    },
+    {
+      "index": "03",
+      "title": "Arms Raise Summon",
+      "set": "castle_courtyard",
+      "duration": 3.0,
+      "camera": {"eye": [0.0, 1.42, 3.10], "target": [0.0, 1.12, 0.0], "fov": 44},
+      "voxel_actors": [
+        {"id": "student", "preset": "student_jacket", "pos": [0.0, 0.0, 0.25], "yaw": 0, "action": "arms_raise_summon", "expression": "smug", "speaking": true},
+        {"id": "bg1", "preset": "villager", "pos": [-1.25, 0.0, -0.65], "yaw": 18, "action": "cheer_wave", "expression": "happy"}
+      ],
+      "subtitles": [{"preset": "hormozi_pop", "text": "ICE PANTHER SUMMONED!", "start": 0.0, "end": 3.0, "y": 0.80}]
+    }
+  ]
+}

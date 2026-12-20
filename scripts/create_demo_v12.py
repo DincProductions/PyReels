@@ -25,7 +25,7 @@ def _generate_dialogue_wav(out_wav: Path) -> None:
         "Take these supplies. Hurry, something is coming, run!"
     )
     if os.name == "nt":
-        from projects.town.automation import speak
+        from pyreels.town.automation import speak
 
         speak(script, out_wav)
     else:

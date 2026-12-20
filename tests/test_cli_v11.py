@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RC_JSON = ROOT / "projects" / "town" / "rc.json"
+RC_JSON = ROOT / "pyreels" / "town" / "rc.json"
 
 
 def run_cli(*args: str) -> tuple[int, dict, str]:

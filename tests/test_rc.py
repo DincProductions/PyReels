@@ -11,9 +11,9 @@ from pyreels.physics import XPBD
 from pyreels.accelerate import weighted4,skin_matrices
 from pyreels.passes import Readback
 from pyreels.nle import waveform,effects
-from projects.town.director import ROOT,old,TownRenderer
-from projects.town.timeline import Project
-from projects.town.automation import plan
+from pyreels.town.director import ROOT,old,TownRenderer
+from pyreels.town.timeline import Project
+from pyreels.town.automation import plan
 
 class CPU(unittest.TestCase):
     def test_graph(self):

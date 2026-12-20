@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from projects.town.automation import constrain_plan_output, plan
+from pyreels.town.automation import constrain_plan_output, plan
 from pyreels.lint import lint_project
 from pyreels.story import compile_story, estimate_line_duration
 

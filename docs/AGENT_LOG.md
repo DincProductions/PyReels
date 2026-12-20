@@ -118,3 +118,28 @@
 - **Doğrulanamayanlar:**
   - Yazılım Mesa (`LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless`) Linux ortamı bu Windows RX 580 makinesinde doğrudan çalıştırılamadı (`.github/workflows/ci.yml` güncel tutuldu).
   - Opsiyonel paketler (`mediapipe`, `faster_whisper`, `pybullet`, `numba`) bu makinede kurulu değildir.
+
+
+## 1.5.0 — Native 2D Shorts Engine & v2.0 3D Modeling Kickoff (2026-12-20)
+- **What was done:**
+  - Wrote `ROADMAP_1_5_TO_2_0.md` detailing viral YouTube Shorts formats, Native 2D Engine design, 3D modeling/shading gap audit, and v2.0 phases.
+  - Added `pyreels/rig2d.py` (4 2D character styles, 2D Two-Bone IK, 18 actions, 10 expressions, 13 visemes, 8 accessories).
+  - Added `pyreels/engine2d.py` (`mode: "2d"` zero-GPU 2D scene engine, 2D camera + parallax, 17 primitives, 8 easing curves, 2D physics, 7 deterministic particle/FX systems, 2× supersampling).
+  - Added `pyreels/shorts_templates.py` (6 viral Shorts 2D templates) and wired `pyreels template list|create` + `pyreels assets3d list|inspect` into `pyreels/cli.py`, `pyreels/capabilities.py`, `pyreels/schema.py`, `pyreels/render_runner.py`, `pyreels/preview.py`, and `pyreels/lint.py`.
+  - Kicked off v2.0 Phase 1 with `pyreels/modeling3d.py` (`lathe`, `extrude_polygon`, `tube_along_path`, `terrain_grid`, `transform_mesh`, `merge_meshes` + 10 built-in procedural 3D assets).
+  - Added `tests/test_engine2d_v15.py`, `tests/test_shorts_templates_v15.py`, and `tests/test_modeling3d_v20.py`; bumped version to `1.5.0`.
+- **Tests:** 122 discovered (`python -m unittest discover -v`), 118 passed, 4 skipped (lite package / optional venv check), 0 failed.
+- **Showcase Demo:** `demos/showcase_2d_v15/` validated (`0` errors), linted (`0` errors, `0` warnings), preview contact sheet visually inspected and Pillow RGBA alpha-blending & FX back-layering refined, rendered to `1080x1920 @ 30 FPS`.
+
+
+## 1.5.1 — Packaging, Licensing, Render Wiring & Stabilization (2026-12-20)
+- **What was done:**
+  1. Added `LICENSE` (MIT) and `THIRD_PARTY.md`; updated `pyproject.toml` (`setuptools>=77`, `version="1.5.1"`, `license="MIT"`, `license-files=["LICENSE"]`).
+  2. Consolidated top-level `projects/town/` into `pyreels/town/` (`pyreels.town`) and legacy `pyengine/` into `pyreels/compat.py` (`pyreels.compat`) with a single-file `pyengine.py` shim + `pyengine` CLI entrypoint preserving `DeprecationWarning` forwarding.
+  3. Wired `pyreels/modeling3d.py` (`assets3d` + `ENVIRONMENT_KITS_3D`) and `pyreels/materials_v2.py` (`PBR_MATERIAL_KINDS`) into the live ModernGL 3D render pipeline (`pyreels/town/timeline.py` & `pyreels/schema.py`). Verified visually via `demos/assets3d_proof_v151/preview/contact_sheet.png` (brick `prop_crate`, wood `barrel`, fabric `char_blocky_hero`, and `street_block` kit).
+  4. Updated `AGENTS.md` to 1.5.1 (mode selection guide, 2D engine, `template` & `assets3d` CLI, example workflow).
+  5. Reordered `CHANGELOG.md` strictly in reverse chronological order, added `1.4.0` and `1.5.1` entries, and normalized inconsistent `1.5.5` tags to `1.5.1`.
+  6. Renamed the 2D-over-3D flat cel module & demo to generic `flat_cel_hybrid` (`pyreels/flat_cel_hybrid.py`, `demos/flat_cel_hybrid_v15/`, `tests/test_flat_cel_hybrid_v15.py`) and removed third-party creator/channel names.
+  7. Bundled `demos/flat_cel_hybrid_v15/narration_demo.wav` (14.00s, 16 kHz mono WAV) and added `tests/test_audio_subtitle_sync.py` measuring per-shot audio onset vs. subtitle pixel onset drift in milliseconds (`<= 35 ms` assertion passed).
+- **Tests:** Full suite 134 tests discovered — 129 passed, 5 skipped (4 lite-package `assets-demo` skips + 1 `PYREELS_SKIP_VENV_INSTALL=1` clean-venv skip), 0 failed.
+- **Unverified / Notes:** Clean-venv `pip install .` (`test_clean_venv_install_and_outside_repo_cli`) was skipped via `PYREELS_SKIP_VENV_INSTALL=1` during the rapid local regression loop; `pyproject.toml` metadata, `LICENSE`, `THIRD_PARTY.md`, `pyreels.town` package-data, `pyengine` shim import, and `python -m pyengine` CLI were all verified directly.
