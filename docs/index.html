@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PyReels — 2D &amp; 3D video in Python</title>
 <meta name="description" content="Create animated short videos locally with Python. Build 2D and 3D scenes, sync dialogue, and render MP4s with the open-source PyReels engine.">
-<meta name="theme-color" content="#0a0a10">
-<link rel="icon" href="assets/logo.svg">
+<meta name="theme-color" content="#0a121c">
+<link rel="icon" href="assets/logo.svg?v=2">
 <link rel="stylesheet" href="assets/tailwind.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body id="overview" class="antialiased">
 <svg class="absolute" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="castle-grade" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values=".97 .53 -.50 0 0  .18 .48 .34 0 0  0 .06 .94 0 0  0 0 0 1 0" result="blue"/>
+  <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  .80 .20 0 0 0  .11 0 .10 0 0  4 -2 -1 0 -1.85" result="gold"/>
+  <feComposite in="gold" in2="blue" operator="over"/>
+</filter></defs>
 <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3C5.37.3 0 5.67 0 12.3c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.419-1.305.762-1.605-2.665-.305-5.467-1.333-5.467-5.931 0-1.31.467-2.38 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.45 11.45 0 016 0c2.293-1.552 3.3-1.23 3.3-1.23.653 1.652.242 2.873.118 3.176.77.84 1.234 1.91 1.234 3.22 0 4.61-2.806 5.624-5.479 5.92.431.371.815 1.103.815 2.223 0 1.606-.014 2.899-.014 3.293 0 .322.216.696.825.578C20.566 22.096 24 17.597 24 12.3 24 5.67 18.627.3 12 .3Z"/></symbol>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -22,21 +28,21 @@
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7 0-10 2v14"/></symbol>
 </svg>
 <header><div class="wrap flex items-center justify-between relative">
-<a class="brand inline-flex items-center gap-2" href="#overview"><img width="38" height="38" src="assets/logo.svg" alt="">PyReels</a>
+<a class="brand inline-flex items-center gap-2" href="#overview"><img class="wordmark" src="media/pyreels.png" width="2048" height="2048" alt="PyReels"></a>
 <nav class="flex items-center" id="nav" aria-label="Primary">
-<a href="#overview" class="active">Overview</a><a href="#features">Features</a><a href="#quickstart">Quickstart</a><a href="https://github.com/DincProductions/PyReels#readme">Docs <svg aria-hidden="true"><use href="#out"/></svg></a>
+<a href="#overview" class="active"><span lang="en">Overview</span><span lang="tr">Genel bakış</span></a><a href="#features"><span lang="en">Features</span><span lang="tr">Özellikler</span></a><a href="#quickstart"><span lang="en">Quickstart</span><span lang="tr">Hızlı başlangıç</span></a><a href="#faq"><span lang="en">FAQ</span><span lang="tr">SSS</span></a><a href="https://github.com/DincProductions/PyReels#readme"><span lang="en">Docs </span><span lang="tr">Belgeler </span><svg aria-hidden="true"><use href="#out"/></svg></a>
 </nav>
-<div class="flex items-center gap-3"><a class="btn gh" href="https://github.com/DincProductions/PyReels"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+<div class="flex items-center gap-3"><div class="language inline-flex" role="group" aria-label="Language / Dil"><button lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button><button lang="tr" data-lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button></div><a class="btn gh" aria-label="GitHub" href="https://github.com/DincProductions/PyReels"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
 <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div></header>
 <main>
 <section class="hero wrap grid items-center">
 <div class="intro relative">
-<div class="release inline-flex items-center"><span class="dot"></span>v1.5.1<span class="sep"></span>Open source · MIT</div>
-<h1>Build videos<br>with <span>Python.</span></h1>
-<p class="lead">An open-source engine for 2D and 3D animation. Define scenes in JSON, sync your voiceover, and render short videos locally.</p>
+<div class="release inline-flex items-center"><span class="dot"></span>v1.5.1<span class="sep"></span><span lang="en">Open source · MIT</span><span lang="tr">Açık kaynak · MIT</span></div>
+<h1><span lang="en">Build videos<br>with <em>Python.</em></span><span lang="tr"><em>Python</em> ile<br>video üret.</span></h1>
+<p class="lead"><span lang="en">An open-source engine for 2D and 3D animation. Define scenes in JSON, sync your voiceover, and render short videos locally.</span><span lang="tr">PyReels, 2D ve 3D animasyonlar için açık kaynaklı bir video motoru. Sahneleri JSON ile tanımla, seslendirmeyi ekle ve videoyu bilgisayarında oluştur.</span></p>
 <div class="flex items-center gap-3 actions">
-<a href="#quickstart" class="btn primary">Get started <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/DincProductions/PyReels#readme" class="btn"><svg aria-hidden="true"><use href="#book"/></svg> Documentation</a>
+<a href="#quickstart" class="btn primary"><span lang="en">Get started </span><span lang="tr">Başla </span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/DincProductions/PyReels#readme" class="btn"><svg aria-hidden="true"><use href="#book"/></svg> <span lang="en">Documentation</span><span lang="tr">Belgeler</span></a>
 </div>
 <div class="install flex items-center"><span aria-hidden="true">$</span><code>pip install pyreels</code><button class="copy ml-auto" data-copy="pip install pyreels" aria-label="Copy installation command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
 </div>
@@ -54,23 +60,36 @@
 <section class="wrap" id="features" aria-label="Features">
 <div class="features grid gap-5">
 <article><div class="tile"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div>
-<h2>2D &amp; 3D animation</h2><p>Combine vector graphics, animated characters and custom glTF models in your video workflow.</p></article>
+<h2><span lang="en">2D &amp; 3D animation</span><span lang="tr">2D ve 3D animasyon</span></h2><p><span lang="en">Combine vector graphics, animated characters and custom glTF models in your video workflow.</span><span lang="tr">2D sahnelerde vektör çizimler kullan. 3D sahnelerde hazır karakterlere hareket ver veya kendi glTF modelini içe aktar.</span></p></article>
 <article><div class="tile"><svg viewBox="0 0 24 24"><path d="M2 10v4m4-9v14m4-11v8m4-14v20m4-16v12m4-8v4"/></svg></div>
-<h2>Automatic lip sync</h2><p>Turn WAV, MP3 or OGG dialogue into 13 mouth shapes, with frame-by-frame timing.</p></article>
+<h2><span lang="en">Automatic lip sync</span><span lang="tr">Otomatik dudak senkronu</span></h2><p><span lang="en">Turn WAV, MP3 or OGG dialogue into 13 mouth shapes, with frame-by-frame timing.</span><span lang="tr">WAV, MP3 veya OGG seslendirmeye göre 13 farklı ağız şeklini kare kare zamanla.</span></p></article>
 <article><div class="tile"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg></div>
-<h2>Local rendering</h2><p>Export MP4s on your machine. Use the CPU for 2D and OpenGL acceleration for 3D scenes.</p></article>
-</div>
+<h2><span lang="en">Local rendering</span><span lang="tr">Yerel render</span></h2><p><span lang="en">Export MP4s on your machine. Use the CPU for 2D and OpenGL acceleration for 3D scenes.</span><span lang="tr">2D sahneleri işlemciyle, 3D sahneleri OpenGL ile işle. Videonu doğrudan MP4 olarak kaydet.</span></p></article>
+<article><div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 12h4m3 0h5M6 16h8m2 0h2"/></svg></div><h2><span lang="en">Animated subtitles</span><span lang="tr">Hareketli altyazılar</span></h2><p><span lang="en">Choose from seven presets. Highlight the current word or keep a full line on screen for dialogue.</span><span lang="tr">Yedi stilden birini seç. Konuşulan kelimeyi vurgula ya da diyalog boyunca tüm satırı ekranda tut.</span></p></article>
+<article><div class="tile"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></div><h2><span lang="en">Characters & sets</span><span lang="tr">Karakterler ve ortamlar</span></h2><p><span lang="en">Stage a scene with eight voxel character presets, 56 joint animations and four 3D environment kits.</span><span lang="tr">Sekiz hazır voksel karakteri, 56 eklem animasyonu ve dört 3D ortam kitiyle sahneni kur.</span></p></article>
+<article><div class="tile"><svg viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></svg></div><h2><span lang="en">AI agent workflow</span><span lang="tr">Yapay zekâ ile üretim</span></h2><p><span lang="en">Give an agent the project guide. It can edit JSON, check scenes and run the same CLI commands you use.</span><span lang="tr">Proje rehberini bir yapay zekâ aracına ver. JSON dosyalarını düzenleyebilir, sahneleri kontrol edebilir ve terminal komutlarını çalıştırabilir.</span></p></article></div>
 </section>
 <section class="wrap quick grid items-center gap-8" id="quickstart">
-<div><div class="eyebrow">QUICKSTART</div><h2>Your first render</h2>
-<p>Start with Python 3.11 or newer. Install PyReels, choose a template and run these commands in your terminal.</p>
-<a class="link inline-flex items-center gap-2" href="https://github.com/DincProductions/PyReels#installation">Installation guide <svg aria-hidden="true"><use href="#out"/></svg></a></div>
-<div class="terminal overflow-hidden"><div class="bar flex items-center gap-2"><button aria-pressed="true" data-template="ranking_bars">Ranking</button><button aria-pressed="false" data-template="quiz_countdown">Quiz</button><button aria-pressed="false" data-template="kinetic_quote">Quote</button><button class="copy ml-auto" aria-label="Copy quickstart commands" data-copy=""><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+<div><div class="eyebrow"><span lang="en">QUICKSTART</span><span lang="tr">HIZLI BAŞLANGIÇ</span></div><h2><span lang="en">Your first render</span><span lang="tr">İlk videonu oluştur</span></h2>
+<p><span lang="en">Start with Python 3.11 or newer. Install PyReels, choose a template and run these commands in your terminal.</span><span lang="tr">Python 3.11 veya daha yeni bir sürüm kullan. Bir şablon seç ve komutları terminalde sırayla çalıştır.</span></p>
+<a class="link inline-flex items-center gap-2" href="https://github.com/DincProductions/PyReels#installation"><span lang="en">Installation guide </span><span lang="tr">Kurulum rehberi </span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
+<div class="terminal overflow-hidden"><div class="bar flex items-center gap-2"><button aria-pressed="true" data-template="ranking_bars"><span lang="en">Ranking</span><span lang="tr">Sıralama</span></button><button aria-pressed="false" data-template="quiz_countdown"><span lang="en">Quiz</span><span lang="tr">Test</span></button><button aria-pressed="false" data-template="kinetic_quote"><span lang="en">Quote</span><span lang="tr">Alıntı</span></button><button class="copy ml-auto" aria-label="Copy quickstart commands" data-copy=""><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
 <pre><code id="commands">pip install pyreels
 pyreels template create ranking_bars -o short.json
 pyreels preview short.json -o preview_out
-pyreels render short.json -o short.mp4</code></pre></div>
-</section></main>
-<footer><div class="wrap flex flex-wrap gap-5 items-center justify-between"><a href="#overview" class="brand inline-flex gap-2 items-center"><img width="28" height="28" src="assets/logo.svg" alt="">PyReels</a><div class="flex items-center gap-5"><a href="https://github.com/DincProductions">DincProductions</a><a href="https://github.com/DincProductions/PyReels/blob/main/LICENSE">MIT License</a><a href="https://pypi.org/project/pyreels/">PyPI</a></div></div></footer>
-<div class="toast" role="status"></div><script src="assets/app.js"></script>
+pyreels render short.json -o short.mp4</code></pre><p class="hint"><span lang="en">Check the frames in <code>preview_out</code> before exporting <code>short.mp4</code>.</span><span lang="tr"><code>short.mp4</code> dosyasını oluşturmadan önce <code>preview_out</code> klasöründeki kareleri kontrol et.</span></p></div>
+</section>
+<section id="faq" class="wrap info grid gap-8">
+<div><div class="eyebrow"><span lang="en">RESOURCES</span><span lang="tr">KAYNAKLAR</span></div><h2><span lang="en">Explore PyReels</span><span lang="tr">PyReels’i keşfet</span></h2>
+<a class="resource flex items-center justify-between" href="https://github.com/DincProductions/PyReels/blob/main/docs/AI_AGENT_GUIDE.md"><span lang="en">AI agent guide</span><span lang="tr">Yapay zekâ rehberi</span><svg><use href="#out"/></svg></a>
+<a class="resource flex items-center justify-between" href="https://github.com/DincProductions/PyReels/blob/main/docs/ANIMATION_SYSTEM.md"><span lang="en">Animation system</span><span lang="tr">Animasyon sistemi</span><svg><use href="#out"/></svg></a>
+<a class="resource flex items-center justify-between" href="https://github.com/DincProductions/PyReels/blob/main/docs/LIP_SYNC.md"><span lang="en">Lip sync</span><span lang="tr">Dudak senkronu</span><svg><use href="#out"/></svg></a>
+<a class="resource flex items-center justify-between" href="https://github.com/DincProductions/PyReels/blob/main/docs/API_REFERENCE.md"><span lang="en">API reference</span><span lang="tr">API belgeleri</span><svg><use href="#out"/></svg></a></div>
+<div class="questions"><h2><span lang="en">Frequently asked questions</span><span lang="tr">Sık sorulan sorular</span></h2>
+<details><summary><span lang="en">Do I need a dedicated GPU?</span><span lang="tr">Harici ekran kartı gerekiyor mu?</span></summary><p><span lang="en">2D projects run on the CPU. The 3D renderer needs OpenGL 3.3 or newer. Run <code>pyreels doctor --json</code> to check your environment.</span><span lang="tr">2D projeler işlemcide çalışır. 3D motor için OpenGL 3.3 veya üstü gerekir. Kurulumunu <code>pyreels doctor --json</code> ile kontrol edebilirsin.</span></p></details>
+<details><summary><span lang="en">How do I add a voiceover?</span><span lang="tr">Seslendirmeyi nasıl eklerim?</span></summary><p><span lang="en">Place the audio file next to your project file and set <code>"voice": "vo.mp3"</code> in the scene. Preview the shot to check mouth timing.</span><span lang="tr">Ses kaydını proje dosyasının yanına koy ve sahneye <code>"voice": "vo.mp3"</code> ekle. Ağız hareketlerini önizlemede kontrol et.</span></p></details>
+<details><summary><span lang="en">What can I export?</span><span lang="tr">Hangi formatta çıktı alabilirim?</span></summary><p><span lang="en">The examples target vertical MP4 video at 1080 × 1920 and 30 fps. Set width, height and frame rate with the CLI flags <code>--width</code>, <code>--height</code> and <code>--fps</code>.</span><span lang="tr">Örnekler 1080 × 1920 çözünürlükte, 30 FPS dikey MP4 üretir. Boyutları ve kare hızını <code>--width</code>, <code>--height</code> ve <code>--fps</code> ile ayarlayabilirsin.</span></p></details>
+<details><summary><span lang="en">Where can I find more templates?</span><span lang="tr">Diğer şablonları nerede bulabilirim?</span></summary><p><span lang="en">Run <code>pyreels template list --json</code> to see installed templates, including dialogue sketches, countdown quizzes and animated charts.</span><span lang="tr">Diyalog, geri sayımlı test ve hareketli grafik gibi kurulu şablonları <code>pyreels template list --json</code> komutuyla listeleyebilirsin.</span></p></details></div></section></main>
+<footer><div class="wrap flex flex-wrap gap-5 items-center justify-between"><a href="#overview" class="brand inline-flex gap-2 items-center"><img class="wordmark" src="media/pyreels.png" width="2048" height="2048" alt="PyReels"></a><div class="flex items-center gap-5"><a href="https://github.com/DincProductions">DincProductions</a><a href="https://github.com/DincProductions/PyReels/blob/main/LICENSE"><span lang="en">MIT License</span><span lang="tr">MIT Lisansı</span></a><a href="https://pypi.org/project/pyreels/">PyPI</a></div></div></footer>
+<div class="toast" role="status"></div><script src="assets/app.js?v=2"></script>
 </body></html>
