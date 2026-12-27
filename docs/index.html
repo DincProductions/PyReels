@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyReels — 2D &amp; 3D video in Python</title>
+<meta name="description" content="Create animated short videos locally with Python. Build 2D and 3D scenes, sync dialogue, and render MP4s with the open-source PyReels engine.">
+<meta name="theme-color" content="#0a0a10">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="overview" class="antialiased">
+<svg class="absolute" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3C5.37.3 0 5.67 0 12.3c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.419-1.305.762-1.605-2.665-.305-5.467-1.333-5.467-5.931 0-1.31.467-2.38 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.45 11.45 0 016 0c2.293-1.552 3.3-1.23 3.3-1.23.653 1.652.242 2.873.118 3.176.77.84 1.234 1.91 1.234 3.22 0 4.61-2.806 5.624-5.479 5.92.431.371.815 1.103.815 2.223 0 1.606-.014 2.899-.014 3.293 0 .322.216.696.825.578C20.566 22.096 24 17.597 24 12.3 24 5.67 18.627.3 12 .3Z"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7 0-10 2v14"/></symbol>
+</svg>
+<header><div class="wrap flex items-center justify-between relative">
+<a class="brand inline-flex items-center gap-2" href="#overview"><img width="38" height="38" src="assets/logo.svg" alt="">PyReels</a>
+<nav class="flex items-center" id="nav" aria-label="Primary">
+<a href="#overview" class="active">Overview</a><a href="#features">Features</a><a href="#quickstart">Quickstart</a><a href="https://github.com/DincProductions/PyReels#readme">Docs <svg aria-hidden="true"><use href="#out"/></svg></a>
+</nav>
+<div class="flex items-center gap-3"><a class="btn gh" href="https://github.com/DincProductions/PyReels"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+<main>
+<section class="hero wrap grid items-center">
+<div class="intro relative">
+<div class="release inline-flex items-center"><span class="dot"></span>v1.5.1<span class="sep"></span>Open source · MIT</div>
+<h1>Build videos<br>with <span>Python.</span></h1>
+<p class="lead">An open-source engine for 2D and 3D animation. Define scenes in JSON, sync your voiceover, and render short videos locally.</p>
+<div class="flex items-center gap-3 actions">
+<a href="#quickstart" class="btn primary">Get started <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/DincProductions/PyReels#readme" class="btn"><svg aria-hidden="true"><use href="#book"/></svg> Documentation</a>
+</div>
+<div class="install flex items-center"><span aria-hidden="true">$</span><code>pip install pyreels</code><button class="copy ml-auto" data-copy="pip install pyreels" aria-label="Copy installation command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+</div>
+<figure class="stage relative" aria-label="PyReels 3D demo">
+<div class="aura absolute"></div>
+<video id="demo" muted loop playsinline preload="metadata" poster="assets/castle.webp" src="assets/castle.mp4" aria-label="Animated floating castle rendered with PyReels"></video>
+<figcaption class="controls flex items-center gap-3">
+<button id="toggle" aria-label="Play demo"><svg aria-hidden="true"><use href="#play"/></svg></button>
+<input type="range" id="seek" min="0" max="8" step=".01" value="0" aria-label="Seek demo">
+<time id="clock">0:00 / 0:08</time>
+<button id="expand" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+</figcaption>
+</figure>
+</section>
+<section class="wrap" id="features" aria-label="Features">
+<div class="features grid gap-5">
+<article><div class="tile"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div>
+<h2>2D &amp; 3D animation</h2><p>Combine vector graphics, animated characters and custom glTF models in your video workflow.</p></article>
+<article><div class="tile"><svg viewBox="0 0 24 24"><path d="M2 10v4m4-9v14m4-11v8m4-14v20m4-16v12m4-8v4"/></svg></div>
+<h2>Automatic lip sync</h2><p>Turn WAV, MP3 or OGG dialogue into 13 mouth shapes, with frame-by-frame timing.</p></article>
+<article><div class="tile"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg></div>
+<h2>Local rendering</h2><p>Export MP4s on your machine. Use the CPU for 2D and OpenGL acceleration for 3D scenes.</p></article>
+</div>
+</section>
+<section class="wrap quick grid items-center gap-8" id="quickstart">
+<div><div class="eyebrow">QUICKSTART</div><h2>Your first render</h2>
+<p>Start with Python 3.11 or newer. Install PyReels, choose a template and run these commands in your terminal.</p>
+<a class="link inline-flex items-center gap-2" href="https://github.com/DincProductions/PyReels#installation">Installation guide <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+<div class="terminal overflow-hidden"><div class="bar flex items-center gap-2"><button aria-pressed="true" data-template="ranking_bars">Ranking</button><button aria-pressed="false" data-template="quiz_countdown">Quiz</button><button aria-pressed="false" data-template="kinetic_quote">Quote</button><button class="copy ml-auto" aria-label="Copy quickstart commands" data-copy=""><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+<pre><code id="commands">pip install pyreels
+pyreels template create ranking_bars -o short.json
+pyreels preview short.json -o preview_out
+pyreels render short.json -o short.mp4</code></pre></div>
+</section></main>
+<footer><div class="wrap flex flex-wrap gap-5 items-center justify-between"><a href="#overview" class="brand inline-flex gap-2 items-center"><img width="28" height="28" src="assets/logo.svg" alt="">PyReels</a><div class="flex items-center gap-5"><a href="https://github.com/DincProductions">DincProductions</a><a href="https://github.com/DincProductions/PyReels/blob/main/LICENSE">MIT License</a><a href="https://pypi.org/project/pyreels/">PyPI</a></div></div></footer>
+<div class="toast" role="status"></div><script src="assets/app.js"></script>
+</body></html>
